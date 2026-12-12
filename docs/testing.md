@@ -19,7 +19,7 @@ in tests and demos is synthetic.
 Run everything:
 
 ```bash
-.venv/bin/python -m pytest -q        # 115 passed at time of writing
+.venv/bin/python -m pytest -q        # 117 passed at time of writing
 .venv/bin/ruff check src tests demo tools
 ```
 

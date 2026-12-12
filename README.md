@@ -38,6 +38,22 @@ connection, no real export format claimed, document-due timing and
 template sections are assumptions to confirm with the owning team.
 AI triage is a deterministic mock behind a provider interface.
 
+## Demo — one command, local, interview-ready
+
+Windows: download ZIP, double-click **`demo\run-demo.bat`**.
+PowerShell: `powershell -ExecutionPolicy Bypass -File demo\run-demo.ps1`
+Linux/macOS: `bash demo/run-demo.sh`
+
+Generates synthetic data, runs quantitative check
+(2,356 orders → 429 Auffälligkeiten), qualitative file triage
+(5 flags), 100-order finding-loop simulation (88 closed,
+12 escalated), and opens an HTML report
+(`demo/output/demo-report.html`) plus findings Excel/JSON.
+No API keys; network only for the first dependency install.
+Step-by-step Windows setup, troubleshooting and spoken demo
+scripts for 10/15/20/30 minutes:
+[`docs/demo-tutorial.md`](docs/demo-tutorial.md).
+
 ## Architecture
 
 Designed from scratch, compliance-first, after the transcript
@@ -196,7 +212,7 @@ New rule = new entry in `rules.yaml`. See [`docs/controls.md`](docs/controls.md)
 
 ```bash
 .venv/bin/python -m pytest -q
-# 115 passed
+# 117 passed
 ```
 
 Tests cover every rule (pass + fail), CLI exit codes, the read-only
@@ -236,7 +252,7 @@ se-prozess-compliance-control/
 ├── rules.yaml            # workbook demo control rules
 ├── se-rules.yaml         # SE-Auftrag rules (age, required documents)
 ├── demo/                 # demo generators + workbooks/exports + reports
-├── tests/                # pytest: 115 tests
+├── tests/                # pytest: 117 tests
 ├── docs/                 # phases, architecture, testing, decisions, controls, security, demo data
 ├── tools/                # architecture diagram generator (Pillow)
 └── interview-story.md    # German 60–90s interview story + draft CV bullets

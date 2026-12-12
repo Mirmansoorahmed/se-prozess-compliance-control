@@ -1,5 +1,20 @@
 # Changelog
 
+## Demo-ready pack — 2026-12-12
+
+- One-command local demo for Windows desktop/interview:
+  `demo/run-demo.bat` (double-click), `demo/run-demo.ps1`,
+  `demo/run-demo.sh`, orchestrator `demo/run_demo.py`.
+  Synthetic data, no API keys, network only for first install.
+  Runs quantitative (2,356 → 429), qualitative files (5 flags),
+  100-order loop (88 closed / 12 escalated), writes findings
+  Excel/JSON + HTML report `demo/output/demo-report.html`
+  and opens it in the browser.
+- `docs/demo-tutorial.md`: Windows setup, troubleshooting,
+  spoken B2 German demo scripts for 10/15/20/30 minutes with
+  Roman-Urdu notes, honest not-to-claim list.
+- Verified clean-state run in a temp copy; 117 tests.
+
 ## Senior review round 2 + daily rhythm — 2026-12-12
 
 - Rules inventory + AI status stated honestly: no real AI in
