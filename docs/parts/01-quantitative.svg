@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2020" height="1210" viewBox="0 0 2020 1210">
+<rect width="100%" height="100%" fill="white"/>
+<text x="60" y="58" font-family="sans-serif" font-size="34" font-weight="bold" fill="#16324f">Part 01 - Quantitative check (4x/year, deterministic)</text>
+<polyline points="1240,184 1240,300" fill="none" stroke="#3d6b3d" stroke-width="3"/>
+<circle cx="1240" cy="300" r="6" fill="#3d6b3d"/>
+<polyline points="420,345 560,345" fill="none" stroke="#5b7a99" stroke-width="3"/>
+<circle cx="560" cy="345" r="6" fill="#5b7a99"/>
+<polyline points="920,345 1060,345" fill="none" stroke="#5b7a99" stroke-width="3"/>
+<circle cx="1060" cy="345" r="6" fill="#5b7a99"/>
+<polyline points="1420,345 1560,345" fill="none" stroke="#5b7a99" stroke-width="3"/>
+<circle cx="1560" cy="345" r="6" fill="#5b7a99"/>
+<polyline points="1740,430 1740,610" fill="none" stroke="#b7791f" stroke-width="3"/>
+<circle cx="1740" cy="610" r="6" fill="#b7791f"/>
+<polyline points="1560,655 1420,655" fill="none" stroke="#b7791f" stroke-width="3"/>
+<circle cx="1420" cy="655" r="6" fill="#b7791f"/>
+<polyline points="1060,655 920,655" fill="none" stroke="#b7791f" stroke-width="3"/>
+<circle cx="920" cy="655" r="6" fill="#b7791f"/>
+<polyline points="560,655 420,655" fill="none" stroke="#5b7a99" stroke-width="3"/>
+<circle cx="420" cy="655" r="6" fill="#5b7a99"/>
+<polyline points="740,740 740,920" fill="none" stroke="#5b4a7a" stroke-width="3"/>
+<circle cx="740" cy="920" r="6" fill="#5b4a7a"/>
+<polyline points="1740,740 1740,920" fill="none" stroke="#b7791f" stroke-width="3"/>
+<circle cx="1740" cy="920" r="6" fill="#b7791f"/>
+<polyline points="620,610 620,545 1620,545 1620,430" fill="none" stroke="#b7791f" stroke-width="3"/>
+<circle cx="1620" cy="430" r="6" fill="#b7791f"/>
+<rect x="60" y="92" width="1900" height="92" rx="14" fill="#e8f3e8" stroke="#3d6b3d" stroke-width="3"/>
+<text x="1010" y="131" font-family="sans-serif" font-size="21" font-weight="bold" fill="#16324f" text-anchor="middle">Control catalogue (YAML) - Part 04</text>
+<text x="1010" y="161" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">thresholds, required documents, 3-month rule</text>
+<rect x="60" y="300" width="360" height="130" rx="14" fill="#eaf1f8" stroke="#35506b" stroke-width="3"/>
+<text x="240" y="348" font-family="sans-serif" font-size="21" font-weight="bold" fill="#16324f" text-anchor="middle">Octane</text>
+<text x="240" y="378" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">SE-Auftraege ~800/month, documents</text>
+<text x="240" y="398" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">+ closure</text>
+<rect x="560" y="300" width="360" height="130" rx="14" fill="#eaf1f8" stroke="#35506b" stroke-width="3"/>
+<text x="740" y="348" font-family="sans-serif" font-size="21" font-weight="bold" fill="#16324f" text-anchor="middle">Ingest + validate</text>
+<text x="740" y="378" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">headers DE/EN, dates, status, dedup,</text>
+<text x="740" y="398" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">fail loudly</text>
+<rect x="1060" y="300" width="360" height="130" rx="14" fill="#eaf1f8" stroke="#35506b" stroke-width="3"/>
+<text x="1240" y="348" font-family="sans-serif" font-size="21" font-weight="bold" fill="#16324f" text-anchor="middle">Python rules engine</text>
+<text x="1240" y="378" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">documents uploaded? age >3 months?</text>
+<text x="1240" y="398" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">four-eyes?</text>
+<rect x="1560" y="300" width="360" height="130" rx="14" fill="#f0eaf8" stroke="#5b4a7a" stroke-width="3"/>
+<text x="1740" y="348" font-family="sans-serif" font-size="21" font-weight="bold" fill="#16324f" text-anchor="middle">Findings store (shared)</text>
+<text x="1740" y="378" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">Auffaelligkeit Excel + JSON, owner +</text>
+<text x="1740" y="398" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">due date</text>
+<rect x="1560" y="610" width="360" height="130" rx="14" fill="#fff7e6" stroke="#b7791f" stroke-width="3" stroke-dasharray="12 9"/>
+<text x="1740" y="644" font-family="sans-serif" font-size="21" font-weight="bold" fill="#16324f" text-anchor="middle">TIM task + reminder</text>
+<text x="1740" y="671" font-family="sans-serif" font-size="21" font-weight="bold" fill="#16324f" text-anchor="middle">(planned)</text>
+<text x="1740" y="701" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">SharePoint ends, Outlook interim, TIM</text>
+<text x="1740" y="722" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">planned</text>
+<rect x="1060" y="610" width="360" height="130" rx="14" fill="#eaf1f8" stroke="#35506b" stroke-width="3"/>
+<text x="1240" y="658" font-family="sans-serif" font-size="21" font-weight="bold" fill="#16324f" text-anchor="middle">Bearbeiter (Fachbereich)</text>
+<text x="1240" y="688" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">uploads document, closes order in</text>
+<text x="1240" y="708" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">Octane, replies</text>
+<rect x="560" y="610" width="360" height="130" rx="14" fill="#eaf1f8" stroke="#35506b" stroke-width="3"/>
+<text x="740" y="658" font-family="sans-serif" font-size="21" font-weight="bold" fill="#16324f" text-anchor="middle">Re-check fresh data</text>
+<text x="740" y="688" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">new export/API pull, never trust reply</text>
+<text x="740" y="708" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">alone</text>
+<rect x="60" y="610" width="360" height="130" rx="14" fill="#eaf1f8" stroke="#35506b" stroke-width="3"/>
+<text x="240" y="658" font-family="sans-serif" font-size="21" font-weight="bold" fill="#16324f" text-anchor="middle">Quant ok -> Part 02</text>
+<text x="240" y="688" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">documents present: qualitative wave</text>
+<text x="240" y="708" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">may open them</text>
+<rect x="560" y="920" width="860" height="130" rx="14" fill="#f0eaf8" stroke="#5b4a7a" stroke-width="3"/>
+<text x="990" y="978" font-family="sans-serif" font-size="21" font-weight="bold" fill="#16324f" text-anchor="middle">Verified finding</text>
+<text x="990" y="1008" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">fresh data shows fix; human accept closes (Part 03)</text>
+<rect x="1560" y="920" width="360" height="130" rx="14" fill="#eaf1f8" stroke="#35506b" stroke-width="3"/>
+<text x="1740" y="978" font-family="sans-serif" font-size="21" font-weight="bold" fill="#16324f" text-anchor="middle">Escalated</text>
+<text x="1740" y="1008" font-family="sans-serif" font-size="16" fill="#44566a" text-anchor="middle">still missing / no reply, human owner</text>
+<text x="1300" y="263" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2c4a66" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">rules</text>
+<text x="490" y="330" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2c4a66" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">SE-Auftrag list</text>
+<text x="490" y="350" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2c4a66" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">CSV/Excel today</text>
+<text x="490" y="370" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2c4a66" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">REST planned</text>
+<text x="990" y="350" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2c4a66" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">clean orders</text>
+<text x="1490" y="340" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2c4a66" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">finding: doc missing,</text>
+<text x="1490" y="360" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2c4a66" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">age, four-eyes</text>
+<text x="1830" y="525" font-family="sans-serif" font-size="15" font-weight="bold" fill="#5a4310" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">1 task/finding</text>
+<text x="1490" y="650" font-family="sans-serif" font-size="15" font-weight="bold" fill="#5a4310" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">reminder,</text>
+<text x="1490" y="670" font-family="sans-serif" font-size="15" font-weight="bold" fill="#5a4310" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">human approves</text>
+<text x="990" y="660" font-family="sans-serif" font-size="15" font-weight="bold" fill="#5a4310" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">reply tracked</text>
+<text x="490" y="660" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2c4a66" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">fixed?</text>
+<text x="860" y="837" font-family="sans-serif" font-size="15" font-weight="bold" fill="#2c4a66" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">yes: verified</text>
+<text x="1830" y="837" font-family="sans-serif" font-size="15" font-weight="bold" fill="#5a4310" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">no reply / limit</text>
+<text x="1150" y="505" font-family="sans-serif" font-size="15" font-weight="bold" fill="#5a4310" stroke="white" stroke-width="4" paint-order="stroke" text-anchor="middle">still missing: loop to Part 03</text>
+<circle cx="66" cy="98" r="20" fill="white" stroke="#3d6b3d" stroke-width="3"/><circle cx="56" cy="89" r="2" fill="#3d6b3d"/><line x1="62" y1="89" x2="78" y2="89" fill="none" stroke="#3d6b3d" stroke-width="3"/><circle cx="56" cy="98" r="2" fill="#3d6b3d"/><line x1="62" y1="98" x2="78" y2="98" fill="none" stroke="#3d6b3d" stroke-width="3"/><circle cx="56" cy="107" r="2" fill="#3d6b3d"/><line x1="62" y1="107" x2="78" y2="107" fill="none" stroke="#3d6b3d" stroke-width="3"/>
+<circle cx="66" cy="306" r="20" fill="white" stroke="#35506b" stroke-width="3"/><ellipse cx="66" cy="297" rx="11" ry="4" fill="none" stroke="#35506b" stroke-width="3"/><path d="M55 297 V315 A11 4 0 0 0 77 315 V297" fill="none" stroke="#35506b" stroke-width="3"/>
+<circle cx="566" cy="306" r="20" fill="white" stroke="#35506b" stroke-width="3"/><polygon points="553,295 579,295 570,307 570,318 562,318 562,307" fill="none" stroke="#35506b" stroke-width="3"/>
+<circle cx="1066" cy="306" r="20" fill="white" stroke="#35506b" stroke-width="3"/><polyline points="1055,306 1063,315 1078,296" fill="none" stroke="#35506b" stroke-width="4"/>
+<circle cx="1566" cy="306" r="20" fill="white" stroke="#5b4a7a" stroke-width="3"/><circle cx="1556" cy="297" r="2" fill="#5b4a7a"/><line x1="1562" y1="297" x2="1578" y2="297" fill="none" stroke="#5b4a7a" stroke-width="3"/><circle cx="1556" cy="306" r="2" fill="#5b4a7a"/><line x1="1562" y1="306" x2="1578" y2="306" fill="none" stroke="#5b4a7a" stroke-width="3"/><circle cx="1556" cy="315" r="2" fill="#5b4a7a"/><line x1="1562" y1="315" x2="1578" y2="315" fill="none" stroke="#5b4a7a" stroke-width="3"/>
+<circle cx="1566" cy="616" r="20" fill="white" stroke="#b7791f" stroke-width="3"/><path d="M1554 624 L1556 614 A10 11 0 0 1 1576 614 L1578 624 Z" fill="none" stroke="#b7791f" stroke-width="3"/><circle cx="1566" cy="629" r="3" fill="#b7791f"/>
+<circle cx="1066" cy="616" r="20" fill="white" stroke="#35506b" stroke-width="3"/><rect x="1053" y="607" width="26" height="19" fill="none" stroke="#35506b" stroke-width="3"/><polyline points="1053,607 1066,618 1079,607" fill="none" stroke="#35506b" stroke-width="3"/>
+<circle cx="566" cy="616" r="20" fill="white" stroke="#35506b" stroke-width="3"/><polyline points="555,616 563,625 578,606" fill="none" stroke="#35506b" stroke-width="4"/>
+<circle cx="66" cy="616" r="20" fill="white" stroke="#35506b" stroke-width="3"/><rect x="57" y="603" width="18" height="26" fill="none" stroke="#35506b" stroke-width="3"/><line x1="61" y1="611" x2="71" y2="611" stroke="#35506b" stroke-width="2"/><line x1="61" y1="617" x2="71" y2="617" stroke="#35506b" stroke-width="2"/><line x1="61" y1="623" x2="71" y2="623" stroke="#35506b" stroke-width="2"/>
+<circle cx="566" cy="926" r="20" fill="white" stroke="#5b4a7a" stroke-width="3"/><rect x="553" y="915" width="26" height="23" fill="none" stroke="#5b4a7a" stroke-width="3"/><line x1="553" y1="922" x2="579" y2="922" fill="none" stroke="#5b4a7a" stroke-width="3"/><line x1="561" y1="929" x2="571" y2="929" fill="none" stroke="#5b4a7a" stroke-width="3"/>
+<circle cx="1566" cy="926" r="20" fill="white" stroke="#35506b" stroke-width="3"/><polygon points="1566,913 1579,937 1553,937" fill="none" stroke="#35506b" stroke-width="3"/><line x1="1566" y1="921" x2="1566" y2="930" stroke="#35506b" stroke-width="4"/><circle cx="1566" cy="934" r="2" fill="#35506b"/>
+<text x="60" y="1154" font-family="sans-serif" font-size="16" fill="#44566a">Exactly 3 calendar months = due that day, not overdue. Solid = in code today. Dashed = planned adapter. Human decides, never blind-close, AI never auto-passes.</text>
+</svg>

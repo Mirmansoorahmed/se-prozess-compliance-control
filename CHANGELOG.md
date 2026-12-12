@@ -1,5 +1,35 @@
 # Changelog
 
+## Requirements engineering + bifurcated parts — 2026-12-12
+
+- Owner direction: sit calmly, requirements engineering first,
+  then planning, then fit to their infrastructure; every part
+  separate, connected but separate.
+- `docs/requirements-engineering.md`: stakeholders, goals,
+  functional requirements (quantitative, qualitative 3 sections,
+  finding loop, rules/rulebook, reporting/evidence) with
+  traceability requirement -> part -> control/test,
+  non-functional requirements (security, data protection,
+  auditability, ~800/month performance, availability, retention,
+  RBAC, usability), interview constraints (SharePoint ending,
+  TIM planned, Outlook interim, Octane export/API, DekaGPT
+  unknowns, rulebook not in possession, human decides),
+  infrastructure fit analysis (their tools first; Jira secondary,
+  external AI and workbook-formula rejected as main story),
+  phased plan aligned to Q1 Outlook -> TIM -> Octane API,
+  assumptions, open questions, acceptance criteria.
+- `docs/parts/`: 00 overview parts map, 01 quantitative,
+  02 qualitative with exactly 3 sections (A proof/evidence,
+  B how it works/opens and checks, C communication via API),
+  03 finding loop, 04 rules/rulebook — each with its own
+  diagram (SVG + PNG, generator `tools/make_parts_diagrams.py`),
+  connected through the shared findings store/state machine,
+  compliance end goal and 3-month rule throughout. Diagrams
+  rendered and visually verified full-size + crops.
+- README + design-from-scratch index the requirements doc and
+  parts. Name still pending owner choice, nothing renamed.
+  No code/count change: 106 tests, demo 429/434/443.
+
 ## Tools-communication chart + name suggestions — 2026-12-12
 
 - Owner correction: "Excel Control Automation" is the wrong

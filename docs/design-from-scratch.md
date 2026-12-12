@@ -24,6 +24,17 @@ Honesty split, used throughout:
 Status key: **done** = in code and tested today · **partial** =
 design + some code · **planned** = design only, no code claimed.
 
+Requirements engineering (stakeholders, functional/non-functional
+requirements, infrastructure fit, phased timeline, traceability):
+[`requirements-engineering.md`](requirements-engineering.md).
+Bifurcated parts, separate but connected through the shared
+findings store: [`parts/00-overview.md`](parts/00-overview.md),
+[`parts/01-quantitative.md`](parts/01-quantitative.md),
+[`parts/02-qualitative.md`](parts/02-qualitative.md) (exactly
+3 sections: proof, how it works, API communication),
+[`parts/03-finding-loop.md`](parts/03-finding-loop.md),
+[`parts/04-rules-rulebook.md`](parts/04-rules-rulebook.md).
+
 ---
 
 ## 0. Rules first — where they sit, and five basic examples

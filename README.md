@@ -64,6 +64,14 @@ which also holds the separate chart of how the tools talk to
 each other and how a finding is caught. Nothing is renamed
 until the owner chooses.
 
+Requirements engineering:
+[`docs/requirements-engineering.md`](docs/requirements-engineering.md) ·
+Parts (separate, connected):
+[overview](docs/parts/00-overview.md) ·
+[01 quantitative](docs/parts/01-quantitative.md) ·
+[02 qualitative (3 sections)](docs/parts/02-qualitative.md) ·
+[03 finding loop](docs/parts/03-finding-loop.md) ·
+[04 rules/rulebook](docs/parts/04-rules-rulebook.md) ·
 Design from scratch: [`docs/design-from-scratch.md`](docs/design-from-scratch.md) ·
 Phases: [`docs/phases.md`](docs/phases.md) ·
 Details: [`docs/architecture.md`](docs/architecture.md) ·
