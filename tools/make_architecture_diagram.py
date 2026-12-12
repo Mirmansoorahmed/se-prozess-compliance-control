@@ -142,7 +142,7 @@ def draw_svg(path):
              f'height="{H}" viewBox="0 0 {W} {H}">',
              '<rect width="100%" height="100%" fill="white"/>',
              '<text x="60" y="62" font-family="sans-serif" font-size="34" '
-             'font-weight="bold" fill="#16324f">Excel Control Automation '
+             'font-weight="bold" fill="#16324f">SE-Prozess Compliance Control '
              '- architecture</text>']
     for x, y, label in LANES:
         parts.append(f'<text x="{x}" y="{y + 24}" font-family="sans-serif" '

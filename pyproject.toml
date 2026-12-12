@@ -3,14 +3,14 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "excel-controls"
+name = "se-prozess-compliance-control"
 version = "0.1.0"
-description = "Automate Excel control checks with Python — read-only, rule-based, CI-friendly"
+description = "SE-Prozess Compliance Control — quantitative + qualitative compliance control over SE-Auftraege, human decides"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Mir Mansoor Ahmed" }]
-keywords = ["excel", "idv", "controls", "audit", "automation", "openpyxl"]
+keywords = ["compliance", "se-prozess", "controls", "dora", "audit", "automation"]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Intended Audience :: Financial and Insurance Industry",
@@ -28,7 +28,8 @@ dependencies = [
 dev = ["pytest>=8.0", "ruff>=0.6"]
 
 [project.scripts]
-control-check = "excel_controls.cli:main"
+se-control = "se_control.cli:main"
+control-check = "se_control.cli:main"  # deprecated alias
 
 [tool.setuptools.packages.find]
 where = ["src"]

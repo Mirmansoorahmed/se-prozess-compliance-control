@@ -1,15 +1,16 @@
-# How the tools talk to each other + new name suggestions
+# How the tools talk to each other + name choice
 
 Written 12 Dec 2026. The old name "Excel Control Automation"
-sounds like a file/formula tool. It is not: this is a
+sounded like a file/formula tool. It is not: this is a
 **compliance control** for the software-development process
 (SE-Prozess). Business units build and maintain applications,
 ~800 SE-Aufträge per month live in Octane, and a control unit
 (Kontrolleinheit) checks the rulebook — quantitative 4x/year,
 qualitative 2x/year with a human looking into documents
 (`transcript-audit.md`). This page explains the separate
-tools-communication chart and proposes names. **No rename has
-happened yet — the owner chooses first.**
+tools-communication chart and the name options. **Owner chose
+SE-Prozess Compliance Control on 12 Dec 2026; renamed
+accordingly (formerly `excel-control-automation`).**
 
 ![How the tools talk to each other](tools-communication.svg)
 
@@ -96,7 +97,7 @@ finding can cite the rulebook version it was checked against.
 | AI -> human | flag + evidence + confidence | finding record | exists (mock), human_review_required always |
 | Human -> findings/evidence | accept/return decision; evidence pack | record + hash | exists |
 
-## New name suggestions (owner chooses, nothing renamed yet)
+## New name suggestions (owner chose #1, 12 Dec 2026)
 
 Criteria: compliance, not Excel/formula; no claim it is a
 DekaBank internal product; no AI overclaim; speakable in a
@@ -130,17 +131,17 @@ descriptive one — her own word for a finding, and the loop
 (reminder, reply, re-check, human decision) is the real
 invention here.
 
-### Rename plan (only after owner approval)
+### Rename plan (executed 12 Dec 2026)
 
-1. GitHub repo rename `excel-control-automation` ->
+1. GitHub repo rename `se-prozess-compliance-control` ->
    chosen slug. GitHub redirects old URLs, but update every
    link anyway: README, docs, CV/interview story, and the
    thank-you email link if it has not been sent yet (send the
    new link; the old one redirects, so an already-sent email
    still works).
-2. Python package `src/excel_controls/` -> e.g.
-   `src/se_control/`; CLI `control-check` -> chosen CLI name,
-   keeping `control-check` as a deprecated alias for one
+2. Python package `src/se_control/` -> e.g.
+   `src/se_control/`; CLI `se-control` -> chosen CLI name,
+   keeping `se-control` as a deprecated alias for one
    release so old commands in docs do not break silently.
 3. `pyproject.toml` name/description, README title, diagram
    titles, `.kiro` steering, CHANGELOG entry.

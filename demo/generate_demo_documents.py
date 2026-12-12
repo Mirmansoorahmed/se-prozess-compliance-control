@@ -6,7 +6,7 @@ missing sections, scanned-like PDF with no text layer. All names,
 orders and content are invented; no real bank documents.
 
 Run: python demo/generate_demo_documents.py
-Then: control-check se-auftraege demo/se-auftraege-export.csv \
+Then: se-control se-auftraege demo/se-auftraege-export.csv \
         se-rules.yaml --as-of 2026-12-11 \
         --qualitative-dir demo/documents
 """

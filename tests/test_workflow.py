@@ -4,13 +4,13 @@ from datetime import date, timedelta
 
 import pytest
 
-from excel_controls.cli import main
-from excel_controls.se_auftraege import (
+from se_control.cli import main
+from se_control.se_auftraege import (
     DocumentExtract,
     load_se_config,
     triage_findings,
 )
-from excel_controls.workflow import (
+from se_control.workflow import (
     ABGESCHLOSSEN,
     ANTWORT_ERHALTEN,
     DOKUMENT_FEHLT,

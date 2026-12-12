@@ -11,8 +11,8 @@ import pytest
 from generate_se_demo import EXPECTED, generate_rows, summary_stats
 from openpyxl import Workbook, load_workbook
 
-from excel_controls.cli import main
-from excel_controls.se_auftraege import (
+from se_control.cli import main
+from se_control.se_auftraege import (
     FINDING_COLUMNS,
     DocumentExtract,
     SEAuftrag,
@@ -434,7 +434,7 @@ def test_document_filename_matching():
 
 
 def test_verified_finding_reopened_loses_verified():
-    from excel_controls.se_auftraege import Auffaelligkeit, verify_findings
+    from se_control.se_auftraege import Auffaelligkeit, verify_findings
     previous = [Auffaelligkeit(
         id="AFF-SE-1-AGE", control="c", type="quantitative",
         se_auftrag="SE-1", status="verified")]
@@ -444,7 +444,7 @@ def test_verified_finding_reopened_loses_verified():
 
 
 def test_previous_findings_malformed_raises_seerror(tmp_path):
-    from excel_controls.se_auftraege import load_previous_findings
+    from se_control.se_auftraege import load_previous_findings
     bad = tmp_path / "bad.json"
     bad.write_text('{"findings": [{"id": "x"}]}', encoding="utf-8")
     with pytest.raises(SEError):

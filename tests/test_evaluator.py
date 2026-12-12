@@ -2,7 +2,7 @@
 
 import pytest
 
-from excel_controls.evaluator import (
+from se_control.evaluator import (
     UnknownFormula,
     evaluate_formula,
     is_error_value,
@@ -14,7 +14,7 @@ def _eval(formula, values):
         return values.get(ref)
 
     def resolve_range(start, end):
-        from excel_controls.workbook import range_addresses
+        from se_control.workbook import range_addresses
 
         return [values.get(addr) for addr in range_addresses(f"{start}:{end}")]
 

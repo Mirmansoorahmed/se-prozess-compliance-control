@@ -85,7 +85,7 @@ this repo's automation, and its output is a review aid, not proof.
 Exact prompts to paste into Copilot Chat (with the files open):
 
 1. Rules review — open `se-rules.yaml` and
-   `src/excel_controls/se_auftraege.py`:
+   `src/se_control/se_auftraege.py`:
    > Review these control rules like an auditor. Where can an order
    > escape both the age and the document check? Is the document
    > due-date logic (closure or 3 months) consistent in code,
@@ -102,7 +102,7 @@ Exact prompts to paste into Copilot Chat (with the files open):
    > code does not do, and every planned adapter that is presented
    > as existing. Check the TIM Flow section for invented format/API
    > claims.
-4. Security review — open `src/excel_controls/se_auftraege.py`:
+4. Security review — open `src/se_control/se_auftraege.py`:
    > Look for spreadsheet formula injection, path handling and
    > untrusted-input problems in ingest and Excel output. Give a
    > failing test case for each finding.
@@ -144,7 +144,7 @@ in sync, `interview-story.md` never published.
    that invent real-system formats or weaken flag-only.
 3. **Kiro agent** — open the project folder in Kiro. Steering files
    in `.kiro/steering/` give it persistent context; the spec in
-   `.kiro/specs/se-controls-automation/` holds `requirements.md`
+   `.kiro/specs/se-prozess-compliance-control/` holds `requirements.md`
    (EARS acceptance criteria), `design.md`, and `tasks.md`. Approve
    requirements -> design -> tasks, run tasks one at a time, and
    after each task run `.venv/bin/python -m pytest -q` and

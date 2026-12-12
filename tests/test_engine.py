@@ -5,9 +5,9 @@ from pathlib import Path
 from generate_demo import build_workbook  # noqa: E402  (demo/ on sys.path)
 from openpyxl import Workbook
 
-from excel_controls.engine import run_checks
-from excel_controls.rules import Rule, load_rules
-from excel_controls.workbook import WorkbookView
+from se_control.engine import run_checks
+from se_control.rules import Rule, load_rules
+from se_control.workbook import WorkbookView
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -172,7 +172,7 @@ def test_completeness_fail(tmp_path):
 def test_formula_cycle_does_not_hang(tmp_path):
     from openpyxl import Workbook
 
-    from excel_controls.workbook import WorkbookView
+    from se_control.workbook import WorkbookView
     path = tmp_path / "cycle.xlsx"
     workbook = Workbook()
     sheet = workbook.active

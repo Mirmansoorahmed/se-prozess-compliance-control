@@ -1,5 +1,18 @@
 # Changelog
 
+## Renamed: SE-Prozess Compliance Control — 2026-12-12
+
+- Owner chose **SE-Prozess Compliance Control** (formerly
+  "Excel Control Automation", `excel-control-automation`).
+- Package `excel_controls` -> `se_control`, CLI
+  `control-check` -> `se-control` (`control-check` kept as a
+  deprecated alias), pyproject name/description/keywords,
+  README/docs/.kiro titles updated. Workbook formula module
+  stays labelled secondary/legacy.
+- GitHub repo rename to `se-prozess-compliance-control` is a
+  Settings action for the owner (connector has no rename
+  tool); old URLs redirect after the rename.
+
 ## Requirements engineering + bifurcated parts — 2026-12-12
 
 - Owner direction: sit calmly, requirements engineering first,

@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from excel_controls.ai_triage import (
+from se_control.ai_triage import (
     AITriageResult,
     MockAITriageProvider,
     ai_triage_findings,
@@ -13,7 +13,7 @@ from excel_controls.ai_triage import (
     extract_evidence_dates,
     get_provider,
 )
-from excel_controls.se_auftraege import (
+from se_control.se_auftraege import (
     DocumentExtract,
     SEAuftrag,
     SEConfig,

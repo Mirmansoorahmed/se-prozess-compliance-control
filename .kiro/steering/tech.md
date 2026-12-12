@@ -6,12 +6,12 @@
 - Dependencies: `openpyxl>=3.1`, `PyYAML>=6.0`, `pypdf>=4.0`
 - Dev: `pytest>=8.0`, `ruff>=0.6` (line length 88, target py310,
   lint select E,F,W,I,UP,B)
-- Entry point: `control-check = excel_controls.cli:main`
+- Entry point: `se-control = se_control.cli:main`
   (exit 0 = pass, 1 = findings, 2 = error)
 - No network calls, no credentials, no secrets in this repo.
   Macros/formulas in input files are data, never executed.
 
-## Modules (`src/excel_controls/`)
+## Modules (`src/se_control/`)
 
 | Module | Responsibility |
 | --- | --- |

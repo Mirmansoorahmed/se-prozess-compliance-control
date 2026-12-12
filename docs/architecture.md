@@ -22,7 +22,7 @@ workflow system.
 
 | Module | What it actually does |
 | --- | --- |
-| `cli.py` | `control-check` entry point, both modes, exit codes 0/1/2 |
+| `cli.py` | `se-control` entry point, both modes, exit codes 0/1/2 |
 | `rules.py` | YAML workbook-rule loading, strict validation |
 | `workbook.py` | Read-only `.xlsx` access, formulas + cached values |
 | `evaluator.py` | Minimal safe formula evaluation (SUM/arithmetic) |

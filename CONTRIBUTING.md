@@ -22,9 +22,9 @@ A new control for an existing rule type is just a new entry in
 A new rule *type* needs three small pieces:
 
 1. Register its required parameters in `_RULE_PARAMS`
-   (`src/excel_controls/rules.py`).
+   (`src/se_control/rules.py`).
 2. Write a checker `_check_<type>(view, rule) -> list[Finding]` in
-   `src/excel_controls/engine.py` and add it to `_CHECKERS`.
+   `src/se_control/engine.py` and add it to `_CHECKERS`.
    Findings carry an English and a German message, expected vs. actual.
 3. Add pass + fail tests in `tests/test_engine.py`.
 

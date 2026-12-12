@@ -68,7 +68,7 @@ Goal: findings become TIM Flow tasks without our tool pretending
 to be the workflow system, and closure stays evidence-based.
 
 ```
-control-check findings (Excel/JSON, stable IDs)
+se-control findings (Excel/JSON, stable IDs)
         │
         ▼
 TIM export adapter (planned)
@@ -83,7 +83,7 @@ TIM Flow process (team-configured, BPMN + form)
   - status open -> replied -> (team) closed in TIM
         │
         ▼
-Status export back -> control-check --previous verify
+Status export back -> se-control --previous verify
   - verified only if fresh SE export shows closed + documents
     complete; TIM "closed" alone never verifies a finding
 ```

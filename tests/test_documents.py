@@ -13,14 +13,14 @@ sys.path.insert(0, str(ROOT / "demo"))
 
 from generate_demo_documents import COMPLETE, write_docx, write_pdf  # noqa: E402
 
-from excel_controls.documents import (  # noqa: E402
+from se_control.documents import (  # noqa: E402
     DocumentFile,
     document_file_findings,
     extract_document,
     load_document_manifest,
     scan_document_dir,
 )
-from excel_controls.se_auftraege import SEConfig, SEError  # noqa: E402
+from se_control.se_auftraege import SEConfig, SEError  # noqa: E402
 
 AS_OF = date(2026, 12, 11)
 

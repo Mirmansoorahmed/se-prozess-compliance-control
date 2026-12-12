@@ -1,4 +1,4 @@
-# Product steering — Excel Control Automation (`control-check`)
+# Product steering — SE-Prozess Compliance Control (`se-control`)
 
 ## What this is
 
@@ -13,7 +13,7 @@ control work in a financial-services team:
    control rules (totals, error values, ranges, missing approval,
    pasted values where formulas belong, completeness), write
    Markdown/JSON findings, exit 0/1/2 for CI.
-2. **SE-Auftrag mode** (`control-check se-auftraege`) — ingest a
+2. **SE-Auftrag mode** (`se-control se-auftraege`) — ingest a
    CSV/Excel export of software-development orders (SE-Aufträge),
    flag Auffälligkeiten: age over deadline (quantitative, quarterly
    logic), missing due documents, four-eyes self-approval, stale

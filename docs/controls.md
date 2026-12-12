@@ -107,8 +107,8 @@ No code change needed. If you need a new rule *type*, see
 ## SE-Auftrag controls — quantitative + qualitative triage
 
 Configured in `se-rules.yaml`, implemented in
-`src/excel_controls/se_auftraege.py`, run with
-`control-check se-auftraege export.csv se-rules.yaml`.
+`src/se_control/se_auftraege.py`, run with
+`se-control se-auftraege export.csv se-rules.yaml`.
 Synthetic demo data only; no real control list, no Octane connection.
 
 ### se-age — "Offen nach drei Monaten?" (quantitative, severity: high)

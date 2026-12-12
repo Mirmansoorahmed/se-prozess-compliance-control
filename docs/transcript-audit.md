@@ -214,7 +214,7 @@ not take up IDV or Excel-application checking.
   posting context recorded in analysis: SE-Kontrollen on
   Excel/IDV applications and automating Excel controls with
   Python; "SE" was not expanded in the posting.
-- The original `control-check` workbook module (totals, error
+- The original `se-control` workbook module (totals, error
   values, ranges, approvals, pasted values where formulas
   belong, completeness) was built 10 Dec 2026 from that posting
   context, before the interview. It is a legitimate secondary

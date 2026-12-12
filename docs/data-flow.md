@@ -80,7 +80,7 @@ tracking and pre-reading; the human sends, judges and closes.
 ## Worked example — 100 Aufträge, wave by wave
 
 Deterministic simulation, seed `20261212`, start 2026-12-11
-(`control-check workflow-demo --rules se-rules.yaml`). Illustrative
+(`se-control workflow-demo --rules se-rules.yaml`). Illustrative
 rates are stated in `workflow.py` (Bearbeiter responsiveness traits,
 upload-after-reply and flag rates); these are demo-story assumptions,
 not a real institution's numbers. Every row sums to 100.
@@ -248,9 +248,9 @@ version and run metadata, stored read-only with retention rule.
 Run it:
 
 ```bash
-control-check workflow-demo --rules se-rules.yaml
+se-control workflow-demo --rules se-rules.yaml
 # 100 synthetic Aufträge, wave table, final 88 abgeschlossen /
 # 12 eskaliert (seed 20261212). Sends nothing, connects to nothing.
-control-check workflow-demo --rules se-rules.yaml \
+se-control workflow-demo --rules se-rules.yaml \
   --json demo/workflow-simulation.json
 ```

@@ -298,4 +298,4 @@ Entry: labelled synthetic evaluation set, internal/approved model
 tests. Exit: flagging precision/recall reported, human reviewers
 confirm flags help, deterministic fallback tested with AI off.
 No auto-pass/auto-close at any exit criterion. Design and mock
-provider: `docs/ai-and-workflow.md`, `src/excel_controls/ai_triage.py`.
+provider: `docs/ai-and-workflow.md`, `src/se_control/ai_triage.py`.

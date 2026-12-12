@@ -10,7 +10,7 @@ framed as vorprüfen/markieren (pre-check/flag) only.
 
 Full step-by-step data flow, state machine and 100-Auftrag worked
 example: [`data-flow.md`](data-flow.md) (state machine + simulation
-in `src/excel_controls/workflow.py`).
+in `src/se_control/workflow.py`).
 
 ## Target architecture (production shape)
 
@@ -46,7 +46,7 @@ Must not: auto-pass a document, auto-close a finding, judge
 whether architecture/security content is *correct*, send email,
 change Octane/TIM/Jira state without human-approved workflow rule.
 
-Code today: `src/excel_controls/ai_triage.py` — provider
+Code today: `src/se_control/ai_triage.py` — provider
 interface, deterministic mock provider (keyword/section, no
 network/keys), result schema with confidence + evidence quote +
 `human_review_required=True` enforced in code (constructing a

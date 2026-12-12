@@ -1,4 +1,4 @@
-"""Generate the two demo workbooks for excel-controls.
+"""Generate the two demo workbooks for se-prozess-compliance-control.
 
 Both workbooks describe the same fictional month-end sheet of the
 fictional "RheinMain Wertpapierhaus GmbH" (Frankfurt) — synthetic data,

@@ -372,8 +372,8 @@ Diagram: [`design-architecture.svg`](design-architecture.svg)
 dashed = planned adapter. Compliance flow only; the legacy
 workbook module is not in the picture (§12). Separate chart
 of how the tools communicate and how a finding is caught,
-plus new name suggestions pending owner choice (old slug
-"excel-control-automation" sounds like a formula tool):
+plus the name choice (owner chose SE-Prozess Compliance
+Control on 12 Dec 2026; formerly `excel-control-automation`):
 [`tools-communication.md`](tools-communication.md).
 
 | Component | Responsibility | Status |
@@ -648,7 +648,7 @@ exact name still to confirm — not documented further.
 
 ## 12. Legacy workbook module
 
-The workbook formula checker (`control-check workbook.xlsx
+The workbook formula checker (`se-control workbook.xlsx
 rules.yaml`: totals, error values, ranges, approvals, pasted
 values, completeness) came from the job-posting Excel/IDV
 context, before the interview. She never asked for formula

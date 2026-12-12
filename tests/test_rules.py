@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from excel_controls.rules import Rule, RuleError, load_rules
+from se_control.rules import Rule, RuleError, load_rules
 
 ROOT = Path(__file__).resolve().parent.parent
 

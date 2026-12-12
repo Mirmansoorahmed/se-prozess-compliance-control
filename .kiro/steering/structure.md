@@ -1,12 +1,12 @@
 # Structure steering
 
 ```
-excel-control-automation/
+se-prozess-compliance-control/
 ├── .kiro/
 │   ├── steering/            # product.md, tech.md, structure.md (this folder)
 │   └── specs/
-│       └── se-controls-automation/   # requirements.md, design.md, tasks.md
-├── src/excel_controls/      # package code (see tech.md module table)
+│       └── se-prozess-compliance-control/   # requirements.md, design.md, tasks.md
+├── src/se_control/      # package code (see tech.md module table)
 ├── tests/                   # pytest, one file per area
 ├── demo/                    # seeded generators + synthetic demo data/reports
 ├── docs/                    # phases, architecture, testing, tools,

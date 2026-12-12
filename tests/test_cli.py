@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from generate_demo import build_workbook  # noqa: E402
 
-from excel_controls.cli import main
+from se_control.cli import main
 
 ROOT = Path(__file__).resolve().parent.parent
 
