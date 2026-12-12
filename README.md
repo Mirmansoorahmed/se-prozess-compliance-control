@@ -3,40 +3,36 @@
 > **FICTIONAL LAB PROJECT — synthetic data only.**
 > The company in the demo data, "RheinMain Wertpapierhaus GmbH", is invented.
 > There are no real users, no real bank data, and no production use.
+> The ~88-page SE-Prozess rulebook is not in this repository.
 
-## The story
+## The story — what we are doing
 
-**Situation / Problem.** Business units build and maintain software.
-Every change needs a software-development order (SE-Auftrag) with
-required documents — architecture, security, test concept, approval —
-uploaded and the order closed on time. At ~800 SE-Aufträge per month
-nobody can check that by hand. A control unit checks compliance with
-the rulebook (in the interview that prompted this project: an
-~88-page SE-Prozess bundling DORA + EZB + ISM + internal Vorgaben;
-see [`docs/transcript-audit.md`](docs/transcript-audit.md) for what
-was actually said, timestamped).
+Business units (Fachbereiche) build and maintain software. Every
+change needs a software-development order (SE-Auftrag) with required
+documents — architecture, security, test concept, approval — uploaded
+and the order closed on time. At ~800 SE-Aufträge per month nobody
+can check that by hand, so a control unit (Kontrolleinheit) checks
+compliance with the rulebook: an ~88-page SE-Prozess bundling
+DORA + EZB + ISM + internal Vorgaben (what was actually said in the
+interview that prompted this project, timestamped, is in
+[`docs/transcript-audit.md`](docs/transcript-audit.md)).
 
-**What this tool does.** `se-control se-auftraege` runs the
-quantitative control over an export list: order still open after
-3 months, required documents missing and due, self-approval,
-stale evidence — each becomes an **Auffälligkeit** with owner,
-due date and severity, written as Excel + JSON. Findings loop
-through reminder/reply tracking and are closed only after a human
-accepts **and** a fresh export verifies the fix — never blind.
-Qualitative checking opens the real documents and only flags
-(empty, missing sections, placeholders) for human judgement;
-it never auto-passes.
+This project is that compliance control, in two parts:
 
-**Secondary module.** The original workbook formula checker
-(`se-control workbook.xlsx rules.yaml`, totals/errors/approvals
-from YAML rules) came from the job-posting Excel/IDV context, not
-from the interview. It stays as a legacy/secondary module below —
-the compliance control above is the main story.
+- **Quantitative check (4x/year, deterministic):** are the required
+  documents uploaded, and is the order closed within 3 months?
+  Missing documents, overdue orders, self-approval and stale
+  evidence each become an **Auffälligkeit** (finding) with owner,
+  due date and severity.
+- **Qualitative check (2x/year, flag-only):** the real documents
+  are opened and pre-checked — empty file, missing sections,
+  placeholder text, missing approval. The tool only flags for
+  human judgement; it never auto-passes and never decides.
 
-**Limitations (honest).** Lab project, synthetic data, no Octane/TIM
-connection, no real export format claimed, document-due timing and
-template sections are assumptions to confirm with the owning team.
-AI triage is a deterministic mock behind a provider interface.
+Findings are tracked through reminders and replies and are closed
+only after a human accepts **and** a fresh export verifies the fix —
+never blind. The human decides; the tool does the checking,
+tracking and evidence.
 
 ## Quickstart
 
@@ -59,28 +55,97 @@ For development, install the package in a virtual environment:
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install -e .
+.venv/bin/python -m pytest -q   # 117 passed
 ```
 
-## Architecture
+## How it works
 
-Designed from scratch, compliance-first, after the transcript
-audit: [`docs/design-from-scratch.md`](docs/design-from-scratch.md)
-is the design of record — §0 rules first (DORA law + EZB/ECB
-Central Bank supervision + ISM + internal Vorgaben -> SE-Prozess
-rulebook -> control catalogue -> quantitative rules + qualitative
-template), five basic control examples, the existing tool landscape
-(Octane, Python script, Excel, SharePoint -> Outlook -> TIM,
-DekaGPT), rulebook matching, Octane API data path, then problem,
-principles, actors, domain model, architecture, data-flow loop,
-phases 0–7, testing, production plan, open questions. The
-88-page rulebook itself is not in this repo; matching is designed,
-not claimed.
+```text
+Rules layer:   DORA + EZB/ECB + ISM + internal Vorgaben
+               -> SE-Prozess rulebook (~88 pages, versioned,
+                  not in this repo)
+               -> control catalogue (controls-catalogue.yaml)
+               -> quantitative rules + qualitative template
+                  (se-rules.yaml)
 
-### Architecture diagrams
+Data in:       Octane export today (CSV/Excel, read-only);
+               Octane API adapter is designed, not built.
+               German/English headers are mapped tolerantly.
+
+Quantitative:  deterministic Python rules — documents uploaded?
+               order open longer than 3 calendar months?
+               four-eyes (approver != builder)? evidence fresh?
+               ICT provider in the register?
+               Every hit becomes an Auffälligkeit (Excel + JSON).
+
+Finding loop:  finding -> task/reminder draft (a human approves
+               and sends; the tool never sends email) -> reply
+               tracking -> 14-day reminder timer -> fresh
+               re-check -> human decision -> verified close
+               or escalation. Daily rhythm: 07:00 run so the
+               tracking board is ready when the team arrives,
+               12:00/13:00 re-check after replies and uploads
+               (docs/daily-rhythm.md).
+
+Qualitative:   real document files (.pdf/.docx/.xlsx/.txt/.md)
+               are opened and checked for template signals —
+               required sections Ziel/Architektur/Sicherheit/
+               Test/Freigabe, placeholders, empty or scanned
+               files. Flag-only with evidence; a human opens
+               the document and decides. AI triage in code is
+               a deterministic mock behind a provider interface;
+               a real model would run inside the bank, approved
+               by the team (docs/ai-and-workflow.md).
+```
+
+Honest limits: lab project, synthetic data, no Octane/TIM
+connection, no real export format claimed. Document-due timing,
+template sections, reminder timers and the rulebook version are
+assumptions to confirm with the owning team. TIM/Jira workflow,
+the Octane API adapter and a real AI provider are designed in
+`docs/`, not built.
+
+### Run the checks yourself
+
+```bash
+# Synthetic export: seeded population model (~800/month for a year),
+# export slice = open backlog + recent closures (2,356 rows)
+python demo/generate_se_demo.py
+se-control se-auftraege demo/se-auftraege-export.csv se-rules.yaml \
+  --as-of 2026-12-11 \
+  --excel demo/auffaelligkeiten.xlsx --json demo/auffaelligkeiten.json
+# -> FAIL — 429 open Auffaelligkeit(en) ... (exit 1)
+
+# Qualitative triage on real demo document files (flag-only)
+python demo/generate_demo_documents.py
+se-control se-auftraege demo/se-auftraege-export.csv se-rules.yaml \
+  --as-of 2026-12-11 --qualitative-dir demo/documents \
+  --json demo/auffaelligkeiten-qualitative-files.json
+# -> 434 open (429 quantitative + 5 document flags of 10 files)
+
+# Re-check previous findings against a fresh export (never blind-close)
+se-control se-auftraege demo/se-auftraege-export.csv se-rules.yaml \
+  --as-of 2026-12-11 --previous demo/auffaelligkeiten.json \
+  --excel demo/verified.xlsx --json demo/verified.json
+
+# 100-order finding-loop simulation (sends nothing, connects to nothing)
+se-control workflow-demo --rules se-rules.yaml
+# -> 88 abgeschlossen, 12 eskaliert
+```
+
+Expected export columns (German or English spellings accepted):
+`SE-Auftragsnummer`/`id`, `Anwendung`/`application`,
+`Bearbeiter`/`assignee`, `Verantwortlicher`/`responsible`,
+`Erstelldatum`/`created`, `Status`/`status`, documents as a
+`Dokumente`/`documents` list column or one column per required
+document. Exit codes: 0 = no findings, 1 = findings, 2 = error.
+
+## Architecture diagrams
 
 All diagrams are SVG and render directly on GitHub. A linked index
 of every document and diagram is in
-[`docs/README.md`](docs/README.md).
+[`docs/README.md`](docs/README.md). Design of record:
+[`docs/design-from-scratch.md`](docs/design-from-scratch.md).
 
 **Design from scratch — compliance-first architecture**
 
@@ -122,240 +187,149 @@ of every document and diagram is in
 
 ![Deployment](docs/deployment.svg)
 
-## SE-Auftrag compliance control (main)
+## File structure — what every file does
 
-Quantitative + qualitative control over an *export list*:
-`se-control se-auftraege` ingests a CSV/Excel export of
-SE-Aufträge (software-development orders) — read-only, tolerant
-German/English header mapping — and flags **Auffälligkeiten**:
+### Root
 
-- **Age (quantitative):** still open after the configured deadline
-  (`age_gt_months: 3` in `se-rules.yaml`). Exactly 3 calendar months
-  old is due that day, not overdue; one day later it is flagged.
-- **Document completeness (quantitative):** required documents
-  (`required_documents` in YAML) missing **and due** — due at
-  closure or after `document_due_months` (default 3, an assumption
-  to confirm with the owning team; `0` flags immediately). Closed
-  orders with missing documents are still flagged — closing must
-  not hide a document gap.
-- **Output:** an Auffälligkeiten Excel workbook (findings with
-  control, type, SE-Auftrag, application, Bearbeiter,
-  Verantwortlicher, age/due date/aging bucket, expected vs. actual,
-  severity, status, first_seen — plus a Summary sheet and a
-  document-completeness matrix) and the same findings as JSON.
-- **Re-check before closing:** with `--previous findings.json`, a
-  previous Auffälligkeit becomes `verified` only if the fresh export
-  shows the order closed **and** its documents complete. Otherwise
-  it stays open with the reason. Nothing is blind-closed.
-- **Qualitative triage (flag-only):** `--qualitative documents.csv`, `--qualitative-files manifest.csv` (real .pdf/.docx/.xlsx/.txt/.md files) or `--qualitative-dir DIR` (files named `SE-12345__Architektur.pdf`)
-  pre-checks document extracts for template signals (empty, missing
-  required sections, placeholder text, missing approval section) and
-  flags them **"human review required"**. It never auto-passes a
-  document and never judges content — a human opens the document
-  and decides. Quantitative checks can be automated; qualitative
-  judgement stays with the human.
-
-Expected export columns (German or English spellings are accepted):
-`SE-Auftragsnummer`/`id`, `Anwendung`/`application`,
-`Bearbeiter`/`assignee`, `Verantwortlicher`/`responsible`,
-`Erstelldatum`/`created` (YYYY-MM-DD or DD.MM.YYYY),
-`Status`/`status`, and documents either as a `Dokumente`/`documents`
-list column (`;`-separated) or one column per required document
-(`ja`/`yes`/`x`/`vorhanden`). Optional: `Kontrolle`/`control`,
-`Kontrolldatum`/`control_date`. Unknown/empty status counts as not
-closed. This tool does **not** connect to Octane or any workflow
-system and claims no real export format — the demo export is
-synthetic (fictional company, invented names/applications).
-
-```bash
-# Synthetic demo: seeded population model (~800/month for a year),
-# export slice = open backlog + recent closures (2,356 rows),
-# findings emerge from the model, not planted blocks
-python demo/generate_se_demo.py
-se-control se-auftraege demo/se-auftraege-export.csv se-rules.yaml \
-  --as-of 2026-12-11 \
-  --excel demo/auffaelligkeiten.xlsx --json demo/auffaelligkeiten.json
-# -> FAIL — 429 open Auffaelligkeit(en) ... (exit 1)
-
-# Optional flag-only qualitative triage: real demo files first
-python demo/generate_demo_documents.py
-se-control se-auftraege demo/se-auftraege-export.csv se-rules.yaml \
-  --as-of 2026-12-11 --qualitative-dir demo/documents \
-  --json demo/auffaelligkeiten-qualitative-files.json
-# -> 434 open (429 quantitative + 5 document flags of 10 files)
-# Or flag-only triage on synthetic text extracts
-se-control se-auftraege demo/se-auftraege-export.csv se-rules.yaml \
-  --as-of 2026-12-11 --qualitative demo/qualitative-documents.csv \
-  --json demo/auffaelligkeiten-qualitative.json
-
-# Re-check previous findings against a fresh export (never blind-close;
-# here the same demo export stands in for the fresh one, so all stay open)
-se-control se-auftraege demo/se-auftraege-export.csv se-rules.yaml \
-  --as-of 2026-12-11 --previous demo/auffaelligkeiten.json \
-  --excel demo/verified.xlsx --json demo/verified.json
-```
-
-## Secondary module — workbook formula control (legacy, posting context)
-
-Demo workbooks are in `demo/` (generated by `demo/generate_demo.py`):
-
-```bash
-se-control demo/clean.xlsx rules.yaml
-# -> PASS, exit 0
-se-control demo/broken.xlsx rules.yaml --out demo/findings-broken.md
-# -> 5 finding(s), exit 1
-```
-
-### Rule types
-
-| Rule | Checks |
+| File | What it does |
 | --- | --- |
-| `totals_tie` | Total cell equals the sum of a range (with tolerance) |
-| `no_error` | No Excel error values (`#DIV/0!`, `#REF!`, …) in a range |
-| `range_bound` | Values inside a min/max range |
-| `approval_present` | Required approval cell is filled (four-eyes principle) |
-| `no_hardcode` | Cells in a formula range really contain formulas |
-| `completeness` | Required cells are not empty |
+| `README.md` | This file: story, quickstart, how it works, diagrams, file structure. |
+| `se-rules.yaml` | The compliance rules the tool runs: 3-month age limit, required documents, qualitative template sections/placeholders, four-eyes, evidence freshness, ICT register, reminder timers. A new threshold is a change here, not in code. |
+| `controls-catalogue.yaml` | Machine-readable control catalogue (13 controls) mapping DORA/EZB/ISM/internal obligations to checks; marks which are implemented in code and which are catalogue-only. |
+| `rules.yaml` | Rule definitions for the internal workbook-checking module (see `src/se_control/engine.py`); not part of the compliance story above. |
+| `pyproject.toml` | Package definition: name, dependencies (openpyxl, PyYAML, pypdf), `se-control` CLI entry point, pytest/ruff settings. |
+| `requirements.txt` | Plain dependency list for installs without the package metadata. |
+| `CHANGELOG.md` | Dated history of what changed in the project and why. |
+| `CONTRIBUTING.md` | How to work on the project: guardrails, tests, synthetic data only. |
+| `LICENSE` | MIT licence. |
+| `.gitignore` | Keeps virtual environments, caches and generated binaries out of version control. |
+| `.github/workflows/ci.yml` | CI: installs the package and runs the test suite on every push. |
 
-New rule = new entry in `rules.yaml`. See [`docs/controls.md`](docs/controls.md).
+### `src/se_control/` — the code
 
-## Tests
+| File | What it does |
+| --- | --- |
+| `__init__.py` | Package marker and short description; inputs are opened read-only and never modified. |
+| `cli.py` | The `se-control` command line: `se-auftraege` check, `workflow-demo` simulation, exit codes 0/1/2. |
+| `se_auftraege.py` | Core compliance engine: export ingest with German/English header mapping, quantitative checks (age, documents, four-eyes, evidence, register), re-check before closing, qualitative triage, findings Excel/JSON output. |
+| `documents.py` | Opens real document files (.pdf via pypdf, .docx, .xlsx, .txt/.md) for qualitative triage: pages, text, required sections, placeholders. Macros/formulas never execute; unreadable files become human-review flags, never passes. |
+| `workflow.py` | Finding lifecycle state machine: reminder drafts, approval/sent/reply tracking, 14-day timer, escalation, verified close, evidence pack, 100-order simulation. Never sends email. |
+| `ai_triage.py` | AI provider interface for qualitative pre-checks plus a deterministic mock provider. No network, no API keys; every result requires human review. |
+| `rules.py` | Strict YAML rule loading and validation for the internal workbook module; a typo in a rule file fails loudly. |
+| `engine.py` | Runs workbook rules and returns findings (internal module, not the compliance control). |
+| `workbook.py` | Read-only .xlsx access with openpyxl (internal module). |
+| `evaluator.py` | Minimal safe formula evaluation — formulas are treated as data, never executed (internal module). |
+| `report.py` | Markdown and JSON reporters for workbook findings (internal module). |
+
+### `demo/` — synthetic data and the local run
+
+| File | What it does |
+| --- | --- |
+| `run-demo.bat` / `run-demo.ps1` / `run-demo.sh` | One-command local run for Windows / PowerShell / Linux-macOS: sets up the environment, runs the demo, opens the report. |
+| `run_demo.py` | Demo orchestrator: generates data, runs quantitative + qualitative + loop simulation, writes findings and the HTML report. |
+| `generate_se_demo.py` | Seeded synthetic SE-Auftrag population (~800/month for a year, fictional company); findings emerge from the model, not planted blocks. |
+| `generate_demo_documents.py` | Creates 10 fictional real document files (PDF/DOCX/TXT/XLSX) for qualitative triage. |
+| `generate_demo.py` | Creates the two demo workbooks for the internal workbook module. |
+| `se-auftraege-export.csv` | Generated synthetic export slice (2,356 rows) the quantitative check runs on. |
+| `qualitative-documents.csv` | Synthetic document text extracts for flag-only triage without real files. |
+| `documents/` + `documents-manifest.csv` | The 10 generated demo documents and the manifest that maps each file to its SE-Auftrag. |
+| `edge-cases.csv` | Small hand-written export with boundary cases (exact 3-month date, closed with missing documents, unknown status). |
+| `auffaelligkeiten*.json` / `auffaelligkeiten.xlsx` | Generated findings from the demo runs (quantitative, qualitative, AI-mock variants). |
+| `workflow-simulation.json` | Generated result of the 100-order finding-loop simulation. |
+| `clean.xlsx` / `broken.xlsx`, `findings-*.md/.json` | Demo workbooks and their reports for the internal workbook module. |
+| `output/` | Output of `run_demo.py`: HTML report, findings Excel/JSON, workflow simulation. Regenerated on every run. |
+
+### `docs/` — design, evidence and plans
+
+| File | What it does |
+| --- | --- |
+| `README.md` | Documentation index: every document and diagram in one place. |
+| `design-from-scratch.md` | Design of record: rules first, five basic control examples, architecture, data flow, phases, production plan, open questions. |
+| `requirements-engineering.md` | Stakeholders, functional/non-functional requirements, traceability requirement → part → control/test. |
+| `architecture.md` | System architecture in text: components, boundaries, what exists vs. planned. |
+| `data-flow.md` | End-to-end loop: ingest → quantitative → finding → reminder/reply → re-check → qualitative → human decision → verified close. |
+| `daily-rhythm.md` | Daily operating rhythm: 07:00 run, follow-up during the day, 12:00/13:00 re-check, tracking board. |
+| `parts/00-overview.md` … `parts/04-rules-rulebook.md` | The system in separate, connected parts: overview, quantitative, qualitative (proof / how / API), finding loop, rules and rulebook matching. Each with its own diagram. |
+| `transcript-audit.md` | What the interview actually said, timestamped — separates evidence from inference and research. |
+| `tools.md` | Inventory of the tools mentioned in the interview (Octane, TIM, SharePoint, Outlook, Excel, DekaGPT…) and what is known about each. |
+| `tools-communication.md` | How the tools exchange data, plus the project name choice. |
+| `se-prozess-and-octane.md` | The ~88-page rulebook and Octane: what is known, what is not, API data path. |
+| `dora-ecb-controls.md` | DORA + ECB/EZB control mapping (EBA distinguished), source-cited; basis for `controls-catalogue.yaml`. |
+| `controls.md` | Control catalogue in text form. |
+| `ai-and-workflow.md` | Deterministic rules + AI pre-check + workflow design, guardrails, human decides. |
+| `tim-flow-integration.md` | TIM Flow adapter design (planned, not built): one task per finding, idempotency, reminders. |
+| `java-and-deployment.md` | Java option and deployment design: inside the bank, test/UAT before production, roles and approvals. |
+| `phases.md` | Build phases 0–7, from export-based pilot to API and AI pilot. |
+| `testing.md` | Testing plan and how the demo counts are verified independently. |
+| `security.md` | Threat model: untrusted input treated as data, no network, no secrets, size/traversal guards. |
+| `senior-review.md` | Senior architecture review rounds: findings, fixes, regression tests. |
+| `decisions.md` | Architecture decision records (ADRs). |
+| `demo-data.md` | How the synthetic demo data model works and why the counts are what they are. |
+| `demo-tutorial.md` | Local setup, troubleshooting and spoken demo scripts. |
+| `idv-controls-and-libraries.md` | Background notes on IDV controls and libraries. |
+| `*.svg` (and generated `*.png`) | The architecture diagrams embedded above; SVG renders on GitHub, PNG is generated locally by `tools/`. |
+
+### `tests/` — 117 tests
+
+| File | What it covers |
+| --- | --- |
+| `conftest.py` | Makes `src/` and `demo/` importable without installation. |
+| `test_se_auftraege.py` | Quantitative checks, exact 3-month boundary, missing documents, re-check verified/not verified, Excel output, demo model counts. |
+| `test_documents.py` | Real document-file triage: PDF/DOCX/XLSX/TXT, flag-only, unreadable files. |
+| `test_workflow.py` | State-machine guards, reminder/reply tracking, escalation, 100-order simulation. |
+| `test_dora_controls_ai.py` | DORA-derived controls (four-eyes, evidence, register) and AI-mock guardrails. |
+| `test_senior_review_fixes.py` | Regression tests for the senior-review silent-failure fixes. |
+| `test_demo.py` | Demo runner builds the HTML report from real-shaped results. |
+| `test_cli.py` | CLI exit codes, reports, read-only guarantee. |
+| `test_engine.py` / `test_evaluator.py` / `test_rules.py` | Internal workbook module: engine, formula evaluator, rule validation. |
+
+### `tools/` — diagram generators
+
+| File | What it does |
+| --- | --- |
+| `make_design_diagram.py` | Draws `docs/design-architecture.svg/.png` (rules layer on top). |
+| `make_architecture_diagram.py` | Draws `docs/architecture.svg/.png` from the code inventory. |
+| `make_data_flow_diagram.py` | Draws `docs/data-flow.svg/.png`, the end-to-end loop. |
+| `make_tools_communication_diagram.py` | Draws `docs/tools-communication.svg/.png`. |
+| `make_parts_diagrams.py` | Draws the five `docs/parts/*.svg/.png` part diagrams. |
+| `make_deployment_diagram.py` | Draws `docs/deployment.svg/.png`. |
+
+### `.kiro/` — build-tool context (not part of the system)
+
+| File | What it does |
+| --- | --- |
+| `steering/product.md`, `steering/tech.md`, `steering/structure.md` | Project context for the Kiro build tool: product, technology, structure. |
+| `specs/se-prozess-compliance-control/requirements.md` | Spec requirements with EARS acceptance criteria. |
+| `specs/se-prozess-compliance-control/design.md` | Spec design derived from the requirements. |
+| `specs/se-prozess-compliance-control/tasks.md` | Spec task list, run one at a time with diff + test checks. |
+
+Kiro and Copilot are tools this project is built *with* — they are
+not components of the compliance system and do not appear in the
+architecture.
+
+## Tests and security
 
 ```bash
 .venv/bin/python -m pytest -q
 # 117 passed
 ```
 
-Tests cover every rule (pass + fail), CLI exit codes, the read-only
-guarantee (SHA-256 of the input before/after), decoys that must not be
-flagged, and malformed YAML. SE-Auftrag tests cover the exact
-3-month boundary, missing documents, closed-complete decoys,
-re-check verified vs. not verified, Excel columns/summary,
-qualitative triage flags (never auto-pass), duplicate-ID and
+Tests cover the exact 3-month boundary, missing documents,
+closed-complete decoys, re-check verified vs. not verified,
+qualitative flags (never auto-pass), duplicate-ID and
 formula-injection guards, and the seeded demo model (independent
-expected count = tool count, findings rate in a 5-20% sanity band).
-Full plan: [`docs/testing.md`](docs/testing.md).
+expected count = tool count). Full plan:
+[`docs/testing.md`](docs/testing.md).
 
-## Security note
+Inputs are untrusted and treated as **data**: files are opened
+read-only, macros and formulas never execute, external links are
+never followed, size and path-traversal guards apply, and there
+are no network calls, credentials or secrets anywhere. Full threat
+model: [`docs/security.md`](docs/security.md).
 
-Workbooks are untrusted input and are treated as **data**: formulas are
-read as text and evaluated by a tiny built-in evaluator — never executed,
-macros never run. No network calls, no credentials, no secrets anywhere.
-Full threat model: [`docs/security.md`](docs/security.md).
+## Project notes
 
-## Project layout
-
-```
-se-prozess-compliance-control/
-├── src/se_control/   # CLI, rule loader, workbook reader, engine, reporters
-│   ├── cli.py            # se-control entry point, exit codes 0/1/2
-│   ├── rules.py          # YAML rule loading + strict validation
-│   ├── workbook.py       # read-only .xlsx access, formula resolution
-│   ├── evaluator.py      # minimal, safe formula evaluation (SUM, arithmetic)
-│   ├── engine.py         # one checker per rule type -> findings
-│   ├── report.py         # Markdown + JSON reporters
-│   ├── documents.py      # open real document files, flag-only triage
-│   ├── ai_triage.py      # AI provider interface + deterministic mock
-│   ├── workflow.py       # end-to-end state machine, outbox/reply
-│                         # tracking, 100-Auftrag simulation
-│   └── se_auftraege.py   # SE-Auftrag ingest, quantitative checks,
-│                         # re-check, qualitative triage, Excel output
-├── rules.yaml            # workbook demo control rules
-├── se-rules.yaml         # SE-Auftrag rules (age, required documents)
-├── demo/                 # demo generators + workbooks/exports + reports
-├── tests/                # pytest: 117 tests
-├── docs/                 # phases, architecture, testing, decisions, controls, security, demo data
-├── tools/                # architecture diagram generator (Pillow)
-```
-
-## Tools, DORA/ECB controls, AI + workflow
-
-- Existing tool landscape (Octane, TIM Flow, SharePoint board,
-  Outlook, Excel, team Python script, DekaGPT, Teams/Planner):
-  [`docs/tools.md`](docs/tools.md)
-- DORA + ECB/EZB (EBA distinguished) control mapping and the
-  three new implemented controls (four-eyes, evidence freshness,
-  ICT third-party register): [`docs/dora-ecb-controls.md`](docs/dora-ecb-controls.md),
-  machine-readable [`controls-catalogue.yaml`](controls-catalogue.yaml)
-- End-to-end automation beyond a script: deterministic rules +
-  AI pre-check (mock provider in code, `--ai-triage mock`,
-  flag-only, human decides) + TIM Flow primary / Jira proposal:
-  [`docs/ai-and-workflow.md`](docs/ai-and-workflow.md)
-- Full data-flow loop (quantitative -> finding -> email/reply
-  tracking -> re-check -> qualitative vs. rulebook -> human
-  decision -> verified close), state machine in code, 100-Auftrag
-  worked example: [`docs/data-flow.md`](docs/data-flow.md)
-
-```bash
-se-control workflow-demo --rules se-rules.yaml
-# 100 synthetic Aufträge: 73 quant-ok / 27 findings -> reminder loop
-# -> re-check -> qualitative -> human; final 88 abgeschlossen,
-# 12 eskaliert. Sends nothing, connects to nothing.
-```
-
-```bash
-se-control se-auftraege demo/se-auftraege-export.csv se-rules.yaml \
-  --as-of 2026-12-11 --qualitative demo/qualitative-documents.csv \
-  --ai-triage mock --json demo/auffaelligkeiten-ai.json
-# -> 443 open (429 quantitative + qualitative + AI pre-check flags)
-```
-
-## Development workflow — Muse, Copilot, Kiro (build tools only)
-
-Kiro and Copilot are tools this project is built *with* — they
-are **not** components of the compliance system, do not appear
-in the architecture diagram, and the system design needs neither.
-
-This project is built/reviewed through three routes; all three must
-follow the same guardrails (flag-only qualitative, human decides,
-synthetic data only, counts in sync — see `.kiro/steering/`):
-
-1. **Muse** — architecture, senior review, implementation and
-   testing in the owner's Muse workspace.
-2. **GitHub Copilot in VS Code** — second reviewer with the exact
-   prompts in [`docs/testing.md`](docs/testing.md) (Copilot Student;
-   its output is a review aid, not proof).
-3. **Kiro agent** — spec-driven development. Open this folder in
-   Kiro; it reads the steering files in `.kiro/steering/`
-   (`product.md`, `tech.md`, `structure.md`) for project context and
-   the spec in `.kiro/specs/se-prozess-compliance-control/`
-   (`requirements.md` with EARS acceptance criteria, `design.md`,
-   `tasks.md`). Review each spec stage, then run tasks one at a time
-   from `tasks.md` and check the diff + tests after each task.
-
-## Documentation and project notes
-
-The daily operating rhythm (07:00 run, 12/13:00 re-check, tracking
-board) is documented in [`docs/daily-rhythm.md`](docs/daily-rhythm.md).
-
-**Renamed 12 Dec 2026.** Formerly "Excel Control Automation"
-(`excel-control-automation`), which sounded like a formula
-tool; the owner chose **SE-Prozess Compliance Control**
-(`se-prozess-compliance-control`, CLI `se-control`;
-`control-check` kept as a deprecated alias). Name options and
-the tools-communication chart are in
-[`docs/tools-communication.md`](docs/tools-communication.md).
-
-Requirements engineering:
-[`docs/requirements-engineering.md`](docs/requirements-engineering.md) ·
-Parts (separate, connected):
-[overview](docs/parts/00-overview.md) ·
-[01 quantitative](docs/parts/01-quantitative.md) ·
-[02 qualitative (3 sections)](docs/parts/02-qualitative.md) ·
-[03 finding loop](docs/parts/03-finding-loop.md) ·
-[04 rules/rulebook](docs/parts/04-rules-rulebook.md) ·
-Design from scratch: [`docs/design-from-scratch.md`](docs/design-from-scratch.md) ·
-Phases: [`docs/phases.md`](docs/phases.md) ·
-Details: [`docs/architecture.md`](docs/architecture.md) ·
-Data flow: [`docs/data-flow.md`](docs/data-flow.md) ·
-Tools communication + name suggestions:
-[`docs/tools-communication.md`](docs/tools-communication.md) ·
-Transcript audit: [`docs/transcript-audit.md`](docs/transcript-audit.md) ·
-Testing: [`docs/testing.md`](docs/testing.md) ·
-TIM Flow design: [`docs/tim-flow-integration.md`](docs/tim-flow-integration.md) ·
-Decisions: [`docs/decisions.md`](docs/decisions.md) ·
-Control catalog: [`docs/controls.md`](docs/controls.md) ·
-Security: [`docs/security.md`](docs/security.md) ·
-Demo data: [`docs/demo-data.md`](docs/demo-data.md) ·
-Java option + deployment: [`docs/java-and-deployment.md`](docs/java-and-deployment.md)  
-Daily rhythm (07:00 run, 12/13:00 re-check, tracking board): [`docs/daily-rhythm.md`](docs/daily-rhythm.md)
+**Renamed 12 Dec 2026.** Formerly "Excel Control Automation",
+which sounded like a formula tool; the owner chose
+**SE-Prozess Compliance Control** (CLI `se-control`;
+`control-check` kept as a deprecated alias).

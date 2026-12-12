@@ -1,5 +1,20 @@
 # Changelog
 
+## README story + file structure — 2026-12-12
+
+- Removed the secondary workbook-module section from the README
+  (code unchanged, no longer presented; no formula-tool impression).
+- README now tells the story first (what we are doing: SE-Prozess
+  compliance control, ~800 SE-Aufträge/month, quantitative 4x/year,
+  qualitative 2x/year flag-only, human decides), then Quickstart,
+  then how it works (rules layer DORA/EZB/ISM/internal -> rulebook
+  -> YAML -> deterministic quantitative -> finding loop with daily
+  rhythm -> qualitative file-open flag-only -> verified close),
+  then all ten diagrams.
+- New "File structure — what every file does" section covering
+  root, `src/se_control/`, `demo/`, `docs/`, `tests/`, `tools/`
+  and `.kiro/`, checked against the actual files.
+
 ## README reorder — 2026-12-12
 
 - Quickstart moved directly after the story (run locally + install),
