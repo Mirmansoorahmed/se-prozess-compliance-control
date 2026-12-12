@@ -313,10 +313,3 @@ read-only, macros and formulas never execute, external links are
 never followed, size and path-traversal guards apply, and there
 are no network calls, credentials or secrets anywhere. Full threat
 model: [`docs/security.md`](docs/security.md).
-
-## Project notes
-
-**Renamed 12 Dec 2026.** Formerly "Excel Control Automation",
-which sounded like a formula tool; the owner chose
-**SE-Prozess Compliance Control** (CLI `se-control`;
-`control-check` kept as a deprecated alias).
