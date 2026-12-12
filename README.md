@@ -142,30 +142,7 @@ document. Exit codes: 0 = no findings, 1 = findings, 2 = error.
 
 ## Architecture diagrams
 
-All diagrams are SVG and render directly on GitHub. A linked index
-of every document and diagram is in
-[`docs/README.md`](docs/README.md). Design of record:
-[`docs/design-from-scratch.md`](docs/design-from-scratch.md).
-
-**Design from scratch — compliance-first architecture**
-
-![Design from scratch architecture](docs/design-architecture.svg)
-
-**System architecture**
-
-![System architecture](docs/architecture.svg)
-
-**End-to-end data flow — finding loop**
-
-![End-to-end data flow](docs/data-flow.svg)
-
-**Tools and communication — how the parts exchange data**
-
-![Tools and communication](docs/tools-communication.svg)
-
-**Parts overview — separate, connected parts**
-
-![Parts overview](docs/parts/00-overview.svg)
+The two main parts of the control:
 
 **Part 01 — quantitative control**
 
@@ -175,17 +152,11 @@ of every document and diagram is in
 
 ![Part 02 qualitative control](docs/parts/02-qualitative.svg)
 
-**Part 03 — finding loop (reminder, reply, re-check, verified close)**
-
-![Part 03 finding loop](docs/parts/03-finding-loop.svg)
-
-**Part 04 — rules and rulebook matching**
-
-![Part 04 rules and rulebook](docs/parts/04-rules-rulebook.svg)
-
-**Deployment — inside the bank, test before production**
-
-![Deployment](docs/deployment.svg)
+Further diagrams (design, system architecture, data flow, tools
+communication, parts overview, finding loop, rules/rulebook,
+deployment) are in the documentation index:
+[`docs/README.md`](docs/README.md). Design of record:
+[`docs/design-from-scratch.md`](docs/design-from-scratch.md).
 
 ## File structure — what every file does
 
@@ -267,7 +238,7 @@ of every document and diagram is in
 | `demo-data.md` | How the synthetic demo data model works and why the counts are what they are. |
 | `demo-tutorial.md` | Local setup, troubleshooting and spoken demo scripts. |
 | `idv-controls-and-libraries.md` | Background notes on IDV controls and libraries. |
-| `*.svg` (and generated `*.png`) | The architecture diagrams embedded above; SVG renders on GitHub, PNG is generated locally by `tools/`. |
+| `*.svg` (and generated `*.png`) | Architecture diagrams: Part 01 and Part 02 embedded above, the rest indexed in `docs/README.md`; SVG renders on GitHub, PNG is generated locally by `tools/`. |
 
 ### `tests/` — 117 tests
 
