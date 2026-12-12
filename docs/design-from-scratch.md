@@ -619,7 +619,10 @@ exact name still to confirm — not documented further.
 - **Deployment:** inside the bank boundary, scheduled job or
   container, input drop with checksum, alert on exit 2 vs 1,
   backup + restore drill. This repo stays a synthetic lab model
-  of that shape — it is not the production system.
+  of that shape — it is not the production system. Java option
+  (deterministic is a design property, not a language),
+  deployment environments/pipeline/roles and the deployment
+  diagram: [`java-and-deployment.md`](java-and-deployment.md).
 
 ## 11. Open questions for the team
 

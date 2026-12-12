@@ -83,7 +83,8 @@ TIM Flow design: [`docs/tim-flow-integration.md`](docs/tim-flow-integration.md) 
 Decisions: [`docs/decisions.md`](docs/decisions.md) ·
 Control catalog: [`docs/controls.md`](docs/controls.md) ·
 Security: [`docs/security.md`](docs/security.md) ·
-Demo data: [`docs/demo-data.md`](docs/demo-data.md)
+Demo data: [`docs/demo-data.md`](docs/demo-data.md) ·
+Java option + deployment: [`docs/java-and-deployment.md`](docs/java-and-deployment.md)
 
 ## Quickstart
 

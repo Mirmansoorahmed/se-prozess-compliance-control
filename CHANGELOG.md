@@ -1,5 +1,24 @@
 # Changelog
 
+## Java option + deployment design — 2026-12-12
+
+- Owner asked: can Java be used (deterministic need), and how/
+  where deployment would happen, team will see it.
+- `docs/java-and-deployment.md`: deterministic as design
+  property (no LLM in quantitative path, injected clock, YAML
+  rules, stable IDs, idempotency, evidence hash), honest
+  Java vs Python comparison, options A stay Python / B Java
+  core + Python parsing / C full Java Spring Boot, recommendation
+  to decide with team/senior before any rewrite, module mapping
+  if Java chosen, deployment inside bank (container platform or
+  internal VM/scheduler, dev/test/prod, CI/CD, vault secrets,
+  service accounts, findings store, monitoring, rollback, UAT
+  with Kontrolleinheit/Houda, pilot waves), roles.
+- Deployment diagram `docs/deployment.svg` + `.png`
+  (generator `tools/make_deployment_diagram.py`), viewed and
+  label-checked. Design only; no code rewrite, no DekaBank
+  stack/platform claimed.
+
 ## Renamed: SE-Prozess Compliance Control — 2026-12-12
 
 - Owner chose **SE-Prozess Compliance Control** (formerly
