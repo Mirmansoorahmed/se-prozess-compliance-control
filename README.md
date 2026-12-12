@@ -38,20 +38,20 @@ connection, no real export format claimed, document-due timing and
 template sections are assumptions to confirm with the owning team.
 AI triage is a deterministic mock behind a provider interface.
 
-## Demo — one command, local, interview-ready
+## Run locally
 
-Windows: download ZIP, double-click **`demo\run-demo.bat`**.
+Windows: download the repository ZIP, extract it, and run
+**`demo\run-demo.bat`**.
 PowerShell: `powershell -ExecutionPolicy Bypass -File demo\run-demo.ps1`
 Linux/macOS: `bash demo/run-demo.sh`
 
-Generates synthetic data, runs quantitative check
+This generates synthetic data, runs the quantitative check
 (2,356 orders → 429 Auffälligkeiten), qualitative file triage
-(5 flags), 100-order finding-loop simulation (88 closed,
-12 escalated), and opens an HTML report
+(5 flags), and a 100-order finding-loop simulation (88 closed,
+12 escalated), then writes an HTML report
 (`demo/output/demo-report.html`) plus findings Excel/JSON.
-No API keys; network only for the first dependency install.
-Step-by-step Windows setup, troubleshooting and spoken demo
-scripts for 10/15/20/30 minutes:
+No API keys are required; network access is only needed for the
+first dependency install. Local setup and troubleshooting:
 [`docs/demo-tutorial.md`](docs/demo-tutorial.md).
 
 ## Architecture
@@ -61,7 +61,7 @@ audit: [`docs/design-from-scratch.md`](docs/design-from-scratch.md)
 is the design of record — §0 rules first (DORA law + EZB/ECB
 Central Bank supervision + ISM + internal Vorgaben -> SE-Prozess
 rulebook -> control catalogue -> quantitative rules + qualitative
-template), five basic control examples, her tools first
+template), five basic control examples, the existing tool landscape
 (Octane, Python script, Excel, SharePoint -> Outlook -> TIM,
 DekaGPT), rulebook matching, Octane API data path, then problem,
 principles, actors, domain model, architecture, data-flow loop,
@@ -69,7 +69,54 @@ phases 0–7, testing, production plan, open questions. The
 88-page rulebook itself is not in this repo; matching is designed,
 not claimed.
 
-![Scratch design architecture](docs/design-architecture.svg)
+### Architecture diagrams
+
+All diagrams are SVG and render directly on GitHub. A linked index
+of every document and diagram is in
+[`docs/README.md`](docs/README.md).
+
+**Design from scratch — compliance-first architecture**
+
+![Design from scratch architecture](docs/design-architecture.svg)
+
+**System architecture**
+
+![System architecture](docs/architecture.svg)
+
+**End-to-end data flow — finding loop**
+
+![End-to-end data flow](docs/data-flow.svg)
+
+**Tools and communication — how the parts exchange data**
+
+![Tools and communication](docs/tools-communication.svg)
+
+**Parts overview — separate, connected parts**
+
+![Parts overview](docs/parts/00-overview.svg)
+
+**Part 01 — quantitative control**
+
+![Part 01 quantitative control](docs/parts/01-quantitative.svg)
+
+**Part 02 — qualitative control (flag-only, human decides)**
+
+![Part 02 qualitative control](docs/parts/02-qualitative.svg)
+
+**Part 03 — finding loop (reminder, reply, re-check, verified close)**
+
+![Part 03 finding loop](docs/parts/03-finding-loop.svg)
+
+**Part 04 — rules and rulebook matching**
+
+![Part 04 rules and rulebook](docs/parts/04-rules-rulebook.svg)
+
+**Deployment — inside the bank, test before production**
+
+![Deployment](docs/deployment.svg)
+
+The daily operating rhythm (07:00 run, 12/13:00 re-check, tracking
+board) is documented in [`docs/daily-rhythm.md`](docs/daily-rhythm.md).
 
 **Renamed 12 Dec 2026.** Formerly "Excel Control Automation"
 (`excel-control-automation`), which sounded like a formula
@@ -255,12 +302,11 @@ se-prozess-compliance-control/
 ├── tests/                # pytest: 117 tests
 ├── docs/                 # phases, architecture, testing, decisions, controls, security, demo data
 ├── tools/                # architecture diagram generator (Pillow)
-└── interview-story.md    # German 60–90s interview story + draft CV bullets
 ```
 
 ## Tools, DORA/ECB controls, AI + workflow
 
-- Every tool she mentioned (Octane, TIM Flow, SharePoint board,
+- Existing tool landscape (Octane, TIM Flow, SharePoint board,
   Outlook, Excel, team Python script, DekaGPT, Teams/Planner):
   [`docs/tools.md`](docs/tools.md)
 - DORA + ECB/EZB (EBA distinguished) control mapping and the
@@ -314,5 +360,3 @@ synthetic data only, counts in sync — see `.kiro/steering/`):
    `tasks.md`). Review each spec stage, then run tasks one at a time
    from `tasks.md` and check the diff + tests after each task.
 
-The owner also mentioned a tool called "IQ" (12 Dec 2026) — exact
-name/product to confirm before it is documented or used here.

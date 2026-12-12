@@ -1,5 +1,14 @@
 # Changelog
 
+## README and documentation presentation — 2026-12-12
+
+- README presented as the SE-Prozess Compliance Control project:
+  neutral "Run locally" section, all ten architecture diagrams
+  embedded as SVG (design from scratch, architecture, data flow,
+  tools communication, parts 00–04, deployment).
+- New `docs/README.md` documentation index linking every document
+  and embedding every diagram. Daily rhythm is text-only.
+
 ## Demo-ready pack — 2026-12-12
 
 - One-command local demo for Windows desktop/interview:

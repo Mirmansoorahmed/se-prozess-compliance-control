@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>SE-Prozess Compliance Control — Demo-Bericht</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:2rem auto;max-width:1000px;
+padding:0 1rem;color:#1a2b3c;line-height:1.5}
+h1{color:#14304d} h2{color:#14304d;border-bottom:2px solid #cfe0ee;
+padding-bottom:.3rem;margin-top:2rem}
+.cards{display:flex;flex-wrap:wrap;gap:1rem}
+.card{background:#eef4fa;border:1px solid #b9d2e8;border-radius:10px;
+padding:1rem;min-width:160px;text-align:center}
+.num{font-size:2rem;font-weight:700} .lbl{font-size:.85rem;color:#445}
+table{border-collapse:collapse;width:100%;margin:.6rem 0;font-size:.9rem}
+th,td{border:1px solid #c9d8e6;padding:.4rem .6rem;text-align:left;
+vertical-align:top} th{background:#14304d;color:#fff}
+tr:nth-child(even) td{background:#f4f8fc}
+.rules{background:#eaf5ec;border:1px solid #a9cfae;border-radius:10px;
+padding:1rem} .warn{background:#fff6e0;border:1px solid #e3c878;
+border-radius:10px;padding:1rem}
+@media print{body{margin:0} .card{break-inside:avoid}}
+</style></head><body>
+<h1>SE-Prozess Compliance Control — Demo</h1>
+<p><strong>Synthetische Demo-Daten.</strong> Fiktive Firma
+„RheinMain Wertpapierhaus GmbH“, keine echten Bankdaten, kein
+echtes Regelbuch. Stichtag: 2026-12-11.</p>
+
+<div class="rules"><strong>Regeln:</strong> DORA + EZB/ECB + ISM +
+interne Vorgaben &rarr; SE-Prozess-Regelbuch (ca. 88 Seiten, nicht
+in unserem Besitz) &rarr; Control-Katalog (YAML) &rarr;
+quantitative Regeln + qualitative Vorlage.
+Quantitativ 4&times;/Jahr, qualitativ 2&times;/Jahr,
+Entscheidung immer beim Menschen.</div>
+
+<h2>Ergebnis auf einen Blick</h2>
+<div class="cards"><div class="card"><div class="num">2356</div><div class="lbl">SE-Auftraege geprueft</div></div><div class="card"><div class="num">429</div><div class="lbl">Quantitative Auffaelligkeiten</div></div><div class="card"><div class="num">5</div><div class="lbl">Qualitative Flags (Dateien)</div></div><div class="card"><div class="num">88</div><div class="lbl">Loop-Simulation: abgeschlossen</div></div><div class="card"><div class="num">12</div><div class="lbl">Loop-Simulation: eskaliert</div></div></div>
+
+<h2>1. Quantitative Pruefung (4&times;/Jahr)</h2>
+<p>Regeln: Auftrag laenger als 3 Kalendermonate offen,
+Pflichtdokumente (Architektur, Sicherheit, Testkonzept, Freigabe)
+fehlen und sind faellig, Selbstfreigabe (Vier-Augen),
+veraltete Nachweise, fehlender ICT-Register-Eintrag.
+Genau 3 Monate alt = an dem Tag faellig, nicht ueberfaellig.</p>
+<h3>Beispiel-Auffaelligkeiten (erste 12 von 429)</h3>
+<table><thead><tr><th>SE-Auftrag</th><th>Anwendung</th><th>Bearbeiter</th><th>Erwartet</th><th>Ist</th><th>Schwere</th></tr></thead><tbody><tr><td>SE-2026-00640</td><td>Orderrouting</td><td>Vanessa Horn</td><td>closed within 3 months (by 2026-04-01)</td><td>still open (offen), age 344 days</td><td>high</td></tr><tr><td>SE-2026-00640</td><td>Orderrouting</td><td>Vanessa Horn</td><td>Backuptest evidence not older than 12 months</td><td>Backuptest evidence 2025-07-01</td><td>high</td></tr><tr><td>SE-2026-00640</td><td>Orderrouting</td><td>Vanessa Horn</td><td>ICT provider in register of information (DORA Art. 28)</td><td>provider &#x27;AlpenNetz AG&#x27;, register entry &#x27;nein&#x27;</td><td>high</td></tr><tr><td>SE-2026-00724</td><td>Orderrouting</td><td>Tobias Schmitt</td><td>closed within 3 months (by 2026-04-05)</td><td>still open (offen), age 340 days</td><td>high</td></tr><tr><td>SE-2026-00752</td><td>Kundenportal</td><td>Niklas Fuchs</td><td>closed within 3 months (by 2026-04-06)</td><td>still open (wartend), age 339 days</td><td>high</td></tr><tr><td>SE-2026-01072</td><td>Kundenportal</td><td>Jonas Weber</td><td>closed within 3 months (by 2026-04-20)</td><td>still open (wartend), age 325 days</td><td>high</td></tr><tr><td>SE-2026-01315</td><td>Depotverwaltung</td><td>Vanessa Horn</td><td>closed within 3 months (by 2026-04-27)</td><td>still open (in Bearbeitung), age 318 days</td><td>high</td></tr><tr><td>SE-2026-01315</td><td>Depotverwaltung</td><td>Vanessa Horn</td><td>Sicherheitstest evidence not older than 12 months</td><td>Sicherheitstest evidence 2025-08-20</td><td>high</td></tr><tr><td>SE-2026-01457</td><td>Orderrouting</td><td>Carolin Peters</td><td>closed within 3 months (by 2026-05-04)</td><td>still open (wartend), age 310 days</td><td>high</td></tr><tr><td>SE-2026-01465</td><td>Fondsbuchhaltung</td><td>Melanie Graf</td><td>closed within 3 months (by 2026-05-05)</td><td>still open (offen), age 309 days</td><td>high</td></tr><tr><td>SE-2026-01568</td><td>Stammdaten-Service</td><td>Marie Werner</td><td>closed within 3 months (by 2026-05-09)</td><td>still open (offen), age 305 days</td><td>high</td></tr><tr><td>SE-2026-01600</td><td>Orderrouting</td><td>Stefan Lehmann</td><td>closed within 3 months (by 2026-05-10)</td><td>still open (in Bearbeitung), age 304 days</td><td>high</td></tr></tbody></table>
+<h3>Nach Anwendung</h3><table><thead><tr><th>Anwendung</th><th>Findings</th></tr></thead><tbody><tr><td>Fondsbuchhaltung</td><td>108</td></tr><tr><td>Depotverwaltung</td><td>71</td></tr><tr><td>Orderrouting</td><td>64</td></tr><tr><td>Zahlungsverkehr</td><td>55</td></tr><tr><td>Kundenportal</td><td>41</td></tr><tr><td>Risiko-Reporting</td><td>39</td></tr><tr><td>Stammdaten-Service</td><td>31</td></tr><tr><td>Dokumentenarchiv</td><td>20</td></tr></tbody></table>
+<h3>Nach Alter (Monate)</h3><table><thead><tr><th>Alter</th><th>Findings</th></tr></thead><tbody><tr><td>0-1</td><td>31</td></tr><tr><td>1-3</td><td>85</td></tr><tr><td>3-6</td><td>230</td></tr><tr><td>6-12</td><td>83</td></tr></tbody></table>
+
+<h2>2. Qualitative Pruefung (2&times;/Jahr, nur Flag)</h2>
+<p>Echte Dateien (PDF/DOCX/TXT/XLSX) werden geoeffnet und gegen
+die Vorlage geprueft: Ziel, Architektur, Sicherheit, Test,
+Freigabe. Leere Dateien, Platzhalter (TBD/TODO) und gescannte
+PDFs ohne Text werden markiert. <strong>Das Tool gibt nie
+automatisch frei</strong> — ein Mensch entscheidet.</p>
+<table><thead><tr><th>SE-Auftrag</th><th>Erwartet</th><th>Ist</th><th>Hinweis</th></tr></thead><tbody><tr><td>SE-2026-01004</td><td>readable document, template sections present, no placeholder, approval section present — human review required</td><td>no extractable text (empty or scanned image); human must open it — human review required</td><td>File SE-2026-01004__Freigabe.pdf (1 page(s), 0 words). Triage only: automation opens and marks, a human decides. No content judgement, no auto-pass.</td></tr><tr><td>SE-2026-01005</td><td>readable document, template sections present, no placeholder, approval section present — human review required</td><td>missing required section: Sicherheit; missing required section: Test; missing required section: Freigabe; placeholder text found: &#x27;tbd&#x27;; placeholder text found: &#x27;todo&#x27;; missing approval section: Freigabe; near-empty document (5 words) — human review required</td><td>File SE-2026-01005__Architektur.docx (5 words). Triage only: automation opens and marks, a human decides. No content judgement, no auto-pass.</td></tr><tr><td>SE-2026-01006</td><td>readable document, template sections present, no placeholder, approval section present — human review required</td><td>missing required section: Architektur; missing required section: Sicherheit; missing required section: Test; missing required section: Freigabe; missing approval section: Freigabe; near-empty document (13 words) — human review required</td><td>File SE-2026-01006__Sicherheit.pdf (1 page(s), 13 words). Triage only: automation opens and marks, a human decides. No content judgement, no auto-pass.</td></tr><tr><td>SE-2026-01007</td><td>readable document, template sections present, no placeholder, approval section present — human review required</td><td>missing required section: Freigabe; missing approval section: Freigabe — human review required</td><td>File SE-2026-01007__Testkonzept.docx (50 words). Triage only: automation opens and marks, a human decides. No content judgement, no auto-pass.</td></tr><tr><td>SE-2026-01008</td><td>readable document, template sections present, no placeholder, approval section present — human review required</td><td>no extractable text (empty or scanned image); human must open it — human review required</td><td>File SE-2026-01008__Architektur.txt (0 words). Triage only: automation opens and marks, a human decides. No content judgement, no auto-pass.</td></tr></tbody></table>
+
+<h2>3. Finding-Loop (100 Auftraege, Simulation)</h2>
+<p>Auffaelligkeit &rarr; Erinnerung (Mensch gibt Versand frei)
+&rarr; Antwort &rarr; erneute Pruefung mit frischen Daten
+&rarr; qualitative Pruefung &rarr; Mensch entscheidet &rarr;
+geschlossen nur nach Freigabe <em>und</em> Verifizierung.
+Erinnerung alle 14 Tage, taeglicher Lauf morgens und
+Re-Check mittags (12/13 Uhr).</p>
+<table><thead><tr><th>Welle</th><th>Datum</th><th>Staende</th><th>Notiz</th></tr></thead><tbody><tr><td>0 Ingest</td><td>2026-12-11</td><td>NEU=100</td><td>100 SE-Aufträge ingested (NEU), dedup by idempotency key</td></tr><tr><td>1 Quantitativ</td><td>2026-12-11</td><td>QUANT_OK=73, DOKUMENT_FEHLT=27</td><td>documents present -&gt; QUANT_OK, missing -&gt; DOKUMENT_FEHLT (finding)</td></tr><tr><td>2.1 Erinnert</td><td>2026-12-11</td><td>QUANT_OK=73, ERINNERT=27</td><td>finding email/reminder sent (human approved), sent timestamp + message-id recorded</td></tr><tr><td>3.1 Antwort+Recheck</td><td>2026-12-25</td><td>QUANT_OK=73, DOKUMENT_FEHLT=9, QUALITATIV_PRUEFUNG=18</td><td>replies tracked, re-check on fresh data: uploaded -&gt; qualitative, still missing -&gt; loop, silent -&gt; reminder/escalation</td></tr><tr><td>2.2 Erinnert</td><td>2026-12-25</td><td>QUANT_OK=73, ERINNERT=9, QUALITATIV_PRUEFUNG=18</td><td>finding email/reminder sent (human approved), sent timestamp + message-id recorded</td></tr><tr><td>3.2 Antwort+Recheck</td><td>2027-01-08</td><td>QUANT_OK=73, DOKUMENT_FEHLT=5, QUALITATIV_PRUEFUNG=22</td><td>replies tracked, re-check on fresh data: uploaded -&gt; qualitative, still missing -&gt; loop, silent -&gt; reminder/escalation</td></tr><tr><td>2.3 Erinnert</td><td>2027-01-08</td><td>QUANT_OK=73, ERINNERT=5, QUALITATIV_PRUEFUNG=22</td><td>finding email/reminder sent (human approved), sent timestamp + message-id recorded</td></tr><tr><td>3.3 Antwort+Recheck</td><td>2027-01-22</td><td>QUANT_OK=73, QUALITATIV_PRUEFUNG=22, ESKALIERT=5</td><td>replies tracked, re-check on fresh data: uploaded -&gt; qualitative, still missing -&gt; loop, silent -&gt; reminder/escalation</td></tr><tr><td>4 Qualitativ</td><td>2027-01-22</td><td>QUALITATIV_PRUEFUNG=95, ESKALIERT=5</td><td>documents opened, deterministic + AI pre-check flags only, matched against rulebook sections</td></tr><tr><td>5 Mensch+Abschluss</td><td>2027-03-05</td><td>ABGESCHLOSSEN=88, ESKALIERT=12</td><td>human accept + verified -&gt; ABGESCHLOSSEN, returned -&gt; loop, limits -&gt; ESKALIERT</td></tr></tbody></table>
+
+<h2>Ehrlich: was das hier ist — und was nicht</h2>
+<div class="warn"><ul>
+<li>Synthetische Daten, fiktive Firma, kein Produktionsbetrieb.</li>
+<li>Das 88-Seiten-Regelbuch ist <strong>nicht</strong> in
+unserem Besitz; Regeln sind Annahme + DORA/EZB-Recherche,
+mit dem Team zu bestaetigen.</li>
+<li>Keine echte AI im Code: AI-Triage ist ein Mock.
+DekaGPT/Jev sind nicht angeschlossen.</li>
+<li>Octane-API und TIM-Workflow sind geplant, nicht gebaut;
+heute Export-Liste + Excel/JSON.</li>
+</ul></div>
+<p>Diagramme: <a href="../../docs/design-architecture.svg">
+Architektur</a> · <a href="../../docs/parts/01-quantitative.svg">
+Part 01 Quantitativ</a> · <a href="../../docs/parts/02-qualitative.svg">
+Part 02 Qualitativ</a> · <a href="../../docs/deployment.svg">
+Deployment</a></p>
+</body></html>
