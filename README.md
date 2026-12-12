@@ -294,19 +294,6 @@ of every document and diagram is in
 | `make_parts_diagrams.py` | Draws the five `docs/parts/*.svg/.png` part diagrams. |
 | `make_deployment_diagram.py` | Draws `docs/deployment.svg/.png`. |
 
-### `.kiro/` — build-tool context (not part of the system)
-
-| File | What it does |
-| --- | --- |
-| `steering/product.md`, `steering/tech.md`, `steering/structure.md` | Project context for the Kiro build tool: product, technology, structure. |
-| `specs/se-prozess-compliance-control/requirements.md` | Spec requirements with EARS acceptance criteria. |
-| `specs/se-prozess-compliance-control/design.md` | Spec design derived from the requirements. |
-| `specs/se-prozess-compliance-control/tasks.md` | Spec task list, run one at a time with diff + test checks. |
-
-Kiro and Copilot are tools this project is built *with* — they are
-not components of the compliance system and do not appear in the
-architecture.
-
 ## Tests and security
 
 ```bash

@@ -13,7 +13,9 @@
   then all ten diagrams.
 - New "File structure — what every file does" section covering
   root, `src/se_control/`, `demo/`, `docs/`, `tests/`, `tools/`
-  and `.kiro/`, checked against the actual files.
+  and `.kiro/` (then removed from the README presentation:
+  employer-facing README mentions no build tools; `.kiro/` files
+  stay in the repo), checked against the actual files.
 
 ## README reorder — 2026-12-12
 
