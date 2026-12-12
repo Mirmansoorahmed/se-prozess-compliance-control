@@ -1,5 +1,12 @@
 # Changelog
 
+## README reorder — 2026-12-12
+
+- Quickstart moved directly after the story (run locally + install),
+  architecture diagrams next; daily-rhythm, renamed note and the
+  detailed documentation link list moved to a closing
+  "Documentation and project notes" section.
+
 ## README and documentation presentation — 2026-12-12
 
 - README presented as the SE-Prozess Compliance Control project:

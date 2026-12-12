@@ -38,7 +38,7 @@ connection, no real export format claimed, document-due timing and
 template sections are assumptions to confirm with the owning team.
 AI triage is a deterministic mock behind a provider interface.
 
-## Run locally
+## Quickstart
 
 Windows: download the repository ZIP, extract it, and run
 **`demo\run-demo.bat`**.
@@ -53,6 +53,13 @@ This generates synthetic data, runs the quantitative check
 No API keys are required; network access is only needed for the
 first dependency install. Local setup and troubleshooting:
 [`docs/demo-tutorial.md`](docs/demo-tutorial.md).
+
+For development, install the package in a virtual environment:
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -e .
+```
 
 ## Architecture
 
@@ -114,48 +121,6 @@ of every document and diagram is in
 **Deployment — inside the bank, test before production**
 
 ![Deployment](docs/deployment.svg)
-
-The daily operating rhythm (07:00 run, 12/13:00 re-check, tracking
-board) is documented in [`docs/daily-rhythm.md`](docs/daily-rhythm.md).
-
-**Renamed 12 Dec 2026.** Formerly "Excel Control Automation"
-(`excel-control-automation`), which sounded like a formula
-tool; the owner chose **SE-Prozess Compliance Control**
-(`se-prozess-compliance-control`, CLI `se-control`;
-`control-check` kept as a deprecated alias). Name options and
-the tools-communication chart are in
-[`docs/tools-communication.md`](docs/tools-communication.md).
-
-Requirements engineering:
-[`docs/requirements-engineering.md`](docs/requirements-engineering.md) ·
-Parts (separate, connected):
-[overview](docs/parts/00-overview.md) ·
-[01 quantitative](docs/parts/01-quantitative.md) ·
-[02 qualitative (3 sections)](docs/parts/02-qualitative.md) ·
-[03 finding loop](docs/parts/03-finding-loop.md) ·
-[04 rules/rulebook](docs/parts/04-rules-rulebook.md) ·
-Design from scratch: [`docs/design-from-scratch.md`](docs/design-from-scratch.md) ·
-Phases: [`docs/phases.md`](docs/phases.md) ·
-Details: [`docs/architecture.md`](docs/architecture.md) ·
-Data flow: [`docs/data-flow.md`](docs/data-flow.md) ·
-Tools communication + name suggestions:
-[`docs/tools-communication.md`](docs/tools-communication.md) ·
-Transcript audit: [`docs/transcript-audit.md`](docs/transcript-audit.md) ·
-Testing: [`docs/testing.md`](docs/testing.md) ·
-TIM Flow design: [`docs/tim-flow-integration.md`](docs/tim-flow-integration.md) ·
-Decisions: [`docs/decisions.md`](docs/decisions.md) ·
-Control catalog: [`docs/controls.md`](docs/controls.md) ·
-Security: [`docs/security.md`](docs/security.md) ·
-Demo data: [`docs/demo-data.md`](docs/demo-data.md) ·
-Java option + deployment: [`docs/java-and-deployment.md`](docs/java-and-deployment.md)  
-Daily rhythm (07:00 run, 12/13:00 re-check, tracking board): [`docs/daily-rhythm.md`](docs/daily-rhythm.md)
-
-## Quickstart
-
-```bash
-python3 -m venv .venv
-.venv/bin/pip install -e .
-```
 
 ## SE-Auftrag compliance control (main)
 
@@ -229,7 +194,6 @@ se-control se-auftraege demo/se-auftraege-export.csv se-rules.yaml \
   --as-of 2026-12-11 --previous demo/auffaelligkeiten.json \
   --excel demo/verified.xlsx --json demo/verified.json
 ```
-
 
 ## Secondary module — workbook formula control (legacy, posting context)
 
@@ -336,7 +300,6 @@ se-control se-auftraege demo/se-auftraege-export.csv se-rules.yaml \
 # -> 443 open (429 quantitative + qualitative + AI pre-check flags)
 ```
 
-
 ## Development workflow — Muse, Copilot, Kiro (build tools only)
 
 Kiro and Copilot are tools this project is built *with* — they
@@ -360,3 +323,39 @@ synthetic data only, counts in sync — see `.kiro/steering/`):
    `tasks.md`). Review each spec stage, then run tasks one at a time
    from `tasks.md` and check the diff + tests after each task.
 
+## Documentation and project notes
+
+The daily operating rhythm (07:00 run, 12/13:00 re-check, tracking
+board) is documented in [`docs/daily-rhythm.md`](docs/daily-rhythm.md).
+
+**Renamed 12 Dec 2026.** Formerly "Excel Control Automation"
+(`excel-control-automation`), which sounded like a formula
+tool; the owner chose **SE-Prozess Compliance Control**
+(`se-prozess-compliance-control`, CLI `se-control`;
+`control-check` kept as a deprecated alias). Name options and
+the tools-communication chart are in
+[`docs/tools-communication.md`](docs/tools-communication.md).
+
+Requirements engineering:
+[`docs/requirements-engineering.md`](docs/requirements-engineering.md) ·
+Parts (separate, connected):
+[overview](docs/parts/00-overview.md) ·
+[01 quantitative](docs/parts/01-quantitative.md) ·
+[02 qualitative (3 sections)](docs/parts/02-qualitative.md) ·
+[03 finding loop](docs/parts/03-finding-loop.md) ·
+[04 rules/rulebook](docs/parts/04-rules-rulebook.md) ·
+Design from scratch: [`docs/design-from-scratch.md`](docs/design-from-scratch.md) ·
+Phases: [`docs/phases.md`](docs/phases.md) ·
+Details: [`docs/architecture.md`](docs/architecture.md) ·
+Data flow: [`docs/data-flow.md`](docs/data-flow.md) ·
+Tools communication + name suggestions:
+[`docs/tools-communication.md`](docs/tools-communication.md) ·
+Transcript audit: [`docs/transcript-audit.md`](docs/transcript-audit.md) ·
+Testing: [`docs/testing.md`](docs/testing.md) ·
+TIM Flow design: [`docs/tim-flow-integration.md`](docs/tim-flow-integration.md) ·
+Decisions: [`docs/decisions.md`](docs/decisions.md) ·
+Control catalog: [`docs/controls.md`](docs/controls.md) ·
+Security: [`docs/security.md`](docs/security.md) ·
+Demo data: [`docs/demo-data.md`](docs/demo-data.md) ·
+Java option + deployment: [`docs/java-and-deployment.md`](docs/java-and-deployment.md)  
+Daily rhythm (07:00 run, 12/13:00 re-check, tracking board): [`docs/daily-rhythm.md`](docs/daily-rhythm.md)
