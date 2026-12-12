@@ -1,5 +1,19 @@
 # Changelog
 
+## Senior review round 2 + daily rhythm — 2026-12-12
+
+- Rules inventory + AI status stated honestly: no real AI in
+  code (mock triage only, no DekaGPT/Jev), deterministic quant.
+- Fixes: verify re-runs fresh controls (no laundering four-eyes/
+  evidence/register findings via closure; ai-triage human-only),
+  strict YAML booleans, empty-list config fails loudly, document
+  caps (docx DOCTYPE/XML, PDF pages/text, xlsx cells), AI finding
+  ID dedup, workflow config type validation. 115 tests.
+- `docs/daily-rhythm.md`: morning run before team arrives,
+  midday 12:00/13:00 re-check, daily tracking board per
+  Bearbeiter, follow-up email (human-approved) / Teams draft /
+  TIM task, 14-day reminder timer with daily visibility.
+
 ## Java option + deployment design — 2026-12-12
 
 - Owner asked: can Java be used (deterministic need), and how/

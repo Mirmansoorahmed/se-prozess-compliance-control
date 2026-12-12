@@ -42,7 +42,7 @@
 ## Verify before reporting done
 
 ```bash
-.venv/bin/python -m pytest -q          # 106 passed at time of writing
+.venv/bin/python -m pytest -q          # 115 passed at time of writing
 .venv/bin/ruff check src tests demo tools
 python demo/generate_se_demo.py        # seeded, deterministic
 python demo/generate_demo_documents.py

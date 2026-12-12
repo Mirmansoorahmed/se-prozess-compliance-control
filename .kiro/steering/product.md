@@ -46,7 +46,7 @@ verifies a finding only when a fresh export shows the order closed
 - Demo data is a seeded synthetic model, not planted blocks and
   not a real institution's numbers (`docs/demo-data.md`).
 - Counts must stay in sync everywhere (README, docs, demo output):
-  currently 106 tests; demo 2,356 rows, 429 quantitative findings,
+  currently 115 tests; demo 2,356 rows, 429 quantitative findings,
   434 with document files, 443 with qualitative + AI mock. Search
   for the old count before finishing any change.
 - CV/application text: max 2 short bullets per project, **no test

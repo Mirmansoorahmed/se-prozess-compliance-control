@@ -96,14 +96,21 @@ class WorkflowConfig:
         "Ziel", "Architektur", "Sicherheit", "Test", "Freigabe")
 
     def __post_init__(self) -> None:
+        for name in ("reminder_days", "max_reminders", "max_loops"):
+            value = getattr(self, name)
+            if not isinstance(value, int) or isinstance(value, bool):
+                raise WorkflowError(f"{name} must be an integer")
         if self.reminder_days <= 0 or self.max_reminders <= 0 \
                 or self.max_loops <= 0:
             raise WorkflowError(
                 "reminder_days/max_reminders/max_loops must be positive")
         if not self.rulebook_version.strip():
             raise WorkflowError("rulebook_version must not be empty")
-        if not self.required_sections:
-            raise WorkflowError("required_sections must not be empty")
+        if not self.required_sections or not all(
+                isinstance(v, str) and v.strip()
+                for v in self.required_sections):
+            raise WorkflowError(
+                "required_sections must be non-empty strings")
 
 
 def load_workflow_config(

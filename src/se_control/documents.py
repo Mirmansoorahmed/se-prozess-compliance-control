@@ -40,6 +40,10 @@ from .se_auftraege import (
 MAX_FILE_BYTES = 25 * 1024 * 1024  # 25 MiB per document, configurable
 MAX_ZIP_ENTRIES = 2_000
 MAX_ZIP_UNCOMPRESSED = 200 * 1024 * 1024
+MAX_XML_BYTES = 20 * 1024 * 1024   # docx document.xml cap
+MAX_PDF_PAGES = 2_000
+MAX_TEXT_CHARS = 5_000_000         # extracted-text cap per file
+MAX_XLSX_CELLS = 500_000
 SUPPORTED_SUFFIXES = {".pdf", ".docx", ".xlsx", ".txt", ".md"}
 
 
@@ -99,9 +103,22 @@ def _extract_pdf(path: Path) -> ExtractedDocument:
             except Exception:
                 return ExtractedDocument(
                     "", error="PDF is encrypted; human must open it")
+        if len(reader.pages) > MAX_PDF_PAGES:
+            return ExtractedDocument(
+                "", pages=len(reader.pages),
+                error=f"PDF has {len(reader.pages)} pages "
+                      f"(limit {MAX_PDF_PAGES}); human must open it")
         texts = []
+        total = 0
         for page in reader.pages:
-            texts.append(page.extract_text() or "")
+            chunk = page.extract_text() or ""
+            total += len(chunk)
+            if total > MAX_TEXT_CHARS:
+                return ExtractedDocument(
+                    "", pages=len(reader.pages),
+                    error="PDF extracted text too large; "
+                          "human must open it")
+            texts.append(chunk)
         text = "\n".join(texts)
         return ExtractedDocument(
             text, word_count=len(text.split()), pages=len(reader.pages))
@@ -119,7 +136,18 @@ def _extract_docx(path: Path) -> ExtractedDocument:
             if "word/document.xml" not in names:
                 return ExtractedDocument(
                     "", error="docx without word/document.xml")
+            info = archive.getinfo("word/document.xml")
+            if info.file_size > MAX_XML_BYTES:
+                return ExtractedDocument(
+                    "", error="docx document.xml too large; "
+                              "human must open it")
             xml = archive.read("word/document.xml")
+            if b"<!DOCTYPE" in xml[:4096]:
+                # Entity-expansion (billion-laughs) guard: real
+                # Word files never need a DOCTYPE here.
+                return ExtractedDocument(
+                    "", error="docx with DOCTYPE/entities refused; "
+                              "human must open it")
             # Headings live in styles; paragraph text is enough for
             # template-section triage. External rels are never fetched.
         root = ElementTree.fromstring(xml)
@@ -154,10 +182,17 @@ def _extract_xlsx(path: Path) -> ExtractedDocument:
         workbook = load_workbook(path, read_only=True, data_only=True)
         try:
             texts: list[str] = []
+            cells = 0
             for sheet in workbook.worksheets:
                 texts.append(str(sheet.title))
                 for row in sheet.iter_rows(values_only=True):
                     for value in row:
+                        cells += 1
+                        if cells > MAX_XLSX_CELLS:
+                            return ExtractedDocument(
+                                "", sheets=len(workbook.sheetnames),
+                                error="xlsx cell count too large; "
+                                      "human must open it")
                         if isinstance(value, str) and value.strip():
                             texts.append(value.strip())
             text = "\n".join(texts)

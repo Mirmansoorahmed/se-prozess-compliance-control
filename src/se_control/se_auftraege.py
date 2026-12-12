@@ -242,7 +242,12 @@ class SEConfig:
                 raise SEError(f"{name} contains duplicates")
         if not str(self.control).strip():
             raise SEError("control must not be empty")
-        for ev_name, ev_months, _crit in self.evidence_freshness:
+        for ev_name, ev_months, crit in self.evidence_freshness:
+            if not crit or not all(isinstance(c, str) and c.strip()
+                                   for c in crit):
+                raise SEError("evidence_freshness criticalities must "
+                              "be non-empty strings (empty would "
+                              "silently apply to every application)")
             if not str(ev_name).strip() or not isinstance(ev_months, int) \
                     or isinstance(ev_months, bool) or ev_months <= 0:
                 raise SEError("evidence_freshness entries need a name "
@@ -251,6 +256,18 @@ class SEConfig:
             raise SEError("approval_section must not be empty")
         if not str(self.rulebook_version).strip():
             raise SEError("rulebook_version must not be empty")
+
+
+def _strict_bool(raw: dict, key: str, default: bool,
+                 path: Path) -> bool:
+    """YAML booleans only: bool('false') is True in Python, so a
+    quoted "false" in YAML must fail loudly, never silently enable
+    a control the team meant to switch off (or vice versa)."""
+    value = raw.get(key, default)
+    if not isinstance(value, bool):
+        raise SEError(f"SE rule file {path}: '{key}' must be a "
+                      f"YAML boolean (true/false), got {value!r}")
+    return value
 
 
 def load_se_config(path: str | Path | None) -> SEConfig:
@@ -312,6 +329,9 @@ def load_se_config(path: str | Path | None) -> SEConfig:
     def _str_list(value: Any, key: str) -> tuple[str, ...] | None:
         if value is None:
             return None
+        if isinstance(value, list) and not value:
+            raise SEError(f"SE rule file {path}: '{key}' must not be "
+                          "empty (omit the key to use defaults)")
         if not isinstance(value, list) or not all(
             isinstance(v, str) and v.strip() for v in value
         ):
@@ -378,16 +398,16 @@ def load_se_config(path: str | Path | None) -> SEConfig:
             qualitative.get("rulebook_version",
                             defaults.rulebook_version)
         ),
-        four_eyes=bool(raw.get("four_eyes", defaults.four_eyes)),
+        four_eyes=_strict_bool(raw, "four_eyes", defaults.four_eyes, path),
         severity_four_eyes=raw.get(
             "severity_four_eyes", defaults.severity_four_eyes),
         evidence_freshness=(evidence if evidence is not None
                             else defaults.evidence_freshness),
         severity_evidence=raw.get(
             "severity_evidence", defaults.severity_evidence),
-        third_party_register_required=bool(third.get(
-            "register_required",
-            defaults.third_party_register_required)),
+        third_party_register_required=_strict_bool(
+            third, "register_required",
+            defaults.third_party_register_required, path),
         severity_third_party=raw.get(
             "severity_third_party", defaults.severity_third_party),
     )
@@ -1002,12 +1022,20 @@ def verify_findings(
     config = config or SEConfig()
     as_of = as_of or date.today()
     fresh = {order.se_id: order for order in fresh_orders}
+    # Re-run the quantitative controls on the fresh export: a
+    # finding whose cause still exists (four-eyes, stale evidence,
+    # missing register entry, data-quality) must stay open even if
+    # the order is closed with documents complete. Closing the
+    # order must not launder an unrelated control failure.
+    still_failing = {(f.se_auftrag, f.type, f.id.rsplit("-", 1)[0]
+                      if f.id.rsplit("-", 1)[-1].isdigit() else f.id)
+                     for f in run_se_checks(fresh_orders, config, as_of)}
     verified: list[Auffaelligkeit] = []
     for finding in previous:
         # Even previously verified findings are re-checked: an order
         # can be reopened, and a stale "verified" must not survive.
 
-        if finding.type == "qualitative-triage":
+        if finding.type in ("qualitative-triage", "ai-triage"):
             verified.append(replace(
                 finding, status="open",
                 note="Not verified: qualitative triage needs a human "
@@ -1023,6 +1051,18 @@ def verify_findings(
             ))
             continue
         missing = order.missing_documents(config.required_documents)
+        base_id = (finding.id.rsplit("-", 1)[0]
+                   if finding.id.rsplit("-", 1)[-1].isdigit()
+                   else finding.id)
+        if (finding.se_auftrag, finding.type, base_id) in still_failing:
+            verified.append(replace(
+                finding, status="open",
+                note=(f"Not verified on {as_of.isoformat()}: fresh "
+                      "export still triggers this control"
+                      + (f"; documents still missing: "
+                         f"{', '.join(missing)}" if missing else "")
+                      + ".")))
+            continue
         if order.is_cancelled:
             verified.append(replace(
                 finding, status="verified",

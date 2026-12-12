@@ -254,3 +254,7 @@ se-control workflow-demo --rules se-rules.yaml
 se-control workflow-demo --rules se-rules.yaml \
   --json demo/workflow-simulation.json
 ```
+
+Daily operating rhythm (07:00 morning run, midday
+12:00/13:00 re-check, tracking board, follow-up channels):
+see `docs/daily-rhythm.md`.

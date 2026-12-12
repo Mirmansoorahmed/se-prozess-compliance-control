@@ -1,7 +1,7 @@
 # Tasks — SE controls automation
 
 Run tasks in order; review each change before the next.
-Done items reflect actual code today (106 tests passing).
+Done items reflect actual code today (115 tests passing).
 Aligned 12 Dec 2026 to `docs/design-from-scratch.md` phases 0–7:
 Phase 0 scratch design done; Phases 1–2 done; Phase 3 workflow
 sync planned; Phase 4 partial; Phase 5 planned; Phase 6 planned;

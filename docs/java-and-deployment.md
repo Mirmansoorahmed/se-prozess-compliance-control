@@ -6,7 +6,7 @@ what, and how will the team know it works? The team will see it:
 a senior, Houda Qalouh and the others.
 
 **Status: design/decision document only.** No code rewrite has
-been done. The lab code today is Python (`se_control`, 106 tests,
+been done. The lab code today is Python (`se_control`, 115 tests,
 demo counts 429/434/443, synthetic data only). Java is an option
 to decide with the team, not a claim about DekaBank's stack.
 Team facts are only what the interview gave
@@ -57,7 +57,7 @@ porting the test suite, not by trusting the language.
 
 | Criterion | Python (today) | Java (option) |
 | --- | --- | --- |
-| Deterministic rules | Yes — design above, 106 tests prove it | Yes — same design, tests must be ported to prove it |
+| Deterministic rules | Yes — design above, 115 tests prove it | Yes — same design, tests must be ported to prove it |
 | Current code | Exists: ingest, rules, document triage, workflow state machine, AI mock, demo story | Nothing yet; rewrite cost is real |
 | Document parsing | pypdf + openpyxl + zip/XML for docx, already guarded (size/zip/path) | Apache PDFBox + Apache POI, mature, similar guards needed |
 | Excel in/out | openpyxl, findings Excel is the team's working format | POI, same capability, more boilerplate |
@@ -90,7 +90,7 @@ stacks are already standard in the team.
 
 **C. Full Java (Spring Boot + PDFBox/POI).** One artefact, one
 runtime, static types, standard bank deployment. Cost: port
-ingest/rules/workflow/document triage and all 106 tests;
+ingest/rules/workflow/document triage and all 115 tests;
 demo-data story and YAML rules carry over unchanged, so
 findings on the same synthetic export must match the Python
 counts (429/434/443) exactly before anyone trusts the port.
@@ -239,3 +239,7 @@ not been started. The decision needs the team's answers in
 §3. Until then Python lab code + this design is the honest
 state: deterministic by design, deployable inside the bank,
 portable to Java without changing rules, findings or evidence.
+
+Daily operating rhythm (07:00 morning run, midday
+12:00/13:00 re-check, tracking board, follow-up channels):
+see `docs/daily-rhythm.md`.

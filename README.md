@@ -84,7 +84,8 @@ Decisions: [`docs/decisions.md`](docs/decisions.md) ·
 Control catalog: [`docs/controls.md`](docs/controls.md) ·
 Security: [`docs/security.md`](docs/security.md) ·
 Demo data: [`docs/demo-data.md`](docs/demo-data.md) ·
-Java option + deployment: [`docs/java-and-deployment.md`](docs/java-and-deployment.md)
+Java option + deployment: [`docs/java-and-deployment.md`](docs/java-and-deployment.md)  
+Daily rhythm (07:00 run, 12/13:00 re-check, tracking board): [`docs/daily-rhythm.md`](docs/daily-rhythm.md)
 
 ## Quickstart
 
@@ -195,7 +196,7 @@ New rule = new entry in `rules.yaml`. See [`docs/controls.md`](docs/controls.md)
 
 ```bash
 .venv/bin/python -m pytest -q
-# 106 passed
+# 115 passed
 ```
 
 Tests cover every rule (pass + fail), CLI exit codes, the read-only
@@ -235,7 +236,7 @@ se-prozess-compliance-control/
 ├── rules.yaml            # workbook demo control rules
 ├── se-rules.yaml         # SE-Auftrag rules (age, required documents)
 ├── demo/                 # demo generators + workbooks/exports + reports
-├── tests/                # pytest: 106 tests
+├── tests/                # pytest: 115 tests
 ├── docs/                 # phases, architecture, testing, decisions, controls, security, demo data
 ├── tools/                # architecture diagram generator (Pillow)
 └── interview-story.md    # German 60–90s interview story + draft CV bullets

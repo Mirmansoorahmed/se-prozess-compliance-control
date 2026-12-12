@@ -94,3 +94,48 @@ Read-only inputs, macros/formulas never executed, YAML rules with
 loud unknown-key failure, duplicate SE-Auftrag IDs refused,
 never-blind-close, qualitative flag-only with no auto-pass,
 synthetic-data honesty, exit codes 0/1/2. Those stay.
+
+
+## Senior review round 2 — 12 Dec 2026 (rules + AI status)
+
+Rules inventory: see `se-rules.yaml` (quantitative: age >3
+calendar months, documents due at closure/3 months, required
+Architektur/Sicherheit/Testkonzept/Freigabe; qualitative flag-only
+sections Ziel/Architektur/Sicherheit/Test/Freigabe + placeholders;
+DORA-derived four-eyes, evidence freshness 12 months for critical
+apps, third-party register; workflow reminder 14 days, max 3
+reminders, max 4 loops) and `controls-catalogue.yaml` (13 controls,
+7 implemented, 5 catalogue-only, ISM unknown). Legacy workbook
+`rules.yaml` (totals tie, no errors, range, approval, formula not
+hardcode) is secondary, not the interview ask.
+
+AI status, honest: **no real AI in code.** Quantitative path is
+deterministic Python rules. Qualitative path is deterministic
+signals (empty/missing section/placeholder) plus a mock AI-triage
+provider (keyword/section, no network, no keys, no DekaGPT, no
+Jev). Real provider is interface-only, must run inside the bank.
+
+Findings fixed this round, with regression tests
+(`tests/test_senior_review_fixes.py`, 115 tests total):
+
+- **Verify laundering:** a four-eyes/evidence/third-party/
+  data-quality finding could become "verified" when the order
+  closed with documents complete, even if its cause persisted;
+  `ai-triage` findings could be verified by export alone. Fix:
+  verify re-runs quantitative controls on the fresh export;
+  qualitative + ai-triage always need a human.
+- **Config coercion:** YAML `four_eyes: "false"` (quoted) silently
+  became True via `bool()`; empty `required_documents: []`
+  silently fell back to defaults; empty evidence criticalities
+  silently applied to every application. All now fail loudly.
+- **Document caps:** docx XML size cap + DOCTYPE/entity refusal,
+  PDF page/text caps, xlsx cell cap — hostile files flag for a
+  human instead of consuming the run.
+- **AI finding IDs** now de-duplicated like other finding types.
+- **Workflow config** rejects bool/string timers and blank
+  required sections.
+
+Remaining roadmap (unchanged): `se_auftraege.py` is a 1,200-line
+module (split ingest/checks/verify/report when team adopts),
+first_seen per finding ID, bad-row quarantine, streaming memory,
+persistent findings store, TIM/Octane adapters design-only.

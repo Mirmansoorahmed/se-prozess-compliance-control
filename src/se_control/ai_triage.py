@@ -158,12 +158,16 @@ def ai_triage_findings(
     """AI pre-check findings; flagged extracts only, never a pass."""
     provider = provider or MockAITriageProvider()
     findings = []
+    seen_ids: dict[str, int] = {}
     for extract in extracts:
         result = provider.triage(extract, config)
         if not result.flags:
             continue
+        raw_id = f"AFF-{extract.se_id}-AI-{extract.document.upper()}"
+        seen_ids[raw_id] = seen_ids.get(raw_id, 0) + 1
         findings.append(Auffaelligkeit(
-            id=f"AFF-{extract.se_id}-AI-{extract.document.upper()}",
+            id=raw_id if seen_ids[raw_id] == 1
+            else f"{raw_id}-{seen_ids[raw_id]}",
             control="Qualitätsprüfung (AI-Triage, Vorprüfung)",
             type="ai-triage", se_auftrag=extract.se_id,
             application=extract.application,

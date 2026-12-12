@@ -565,7 +565,7 @@ interview-evidenced path.
 - **Unit:** age boundary (exactly 3 months), document due date,
   four-eyes, freshness, register, state-machine guards, loop
   counter, escalation, idempotency, formula-injection and
-  size/zip/path guards. Current suite: **106 tests passing**,
+  size/zip/path guards. Current suite: **115 tests passing**,
   ruff clean; demo counts 429 quantitative / 434 with document
   files / 443 with qualitative + AI mock, exit 1.
 - **Integration:** CSV/Excel ingest (DE/EN headers, cp1252,

@@ -206,4 +206,4 @@ sample vs full, retention periods, RBAC roles.
   version; no code path auto-passes a document.
 - Every diagram box traces to code (solid) or a labelled
   planned adapter (dashed); counts in docs match test/demo
-  output (106 tests, demo 429/434/443 at time of writing).
+  output (115 tests, demo 429/434/443 at time of writing).
